@@ -10,7 +10,7 @@ h1,h2,h3,p,li{text-wrap:balance}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid #8AB4FF;outline-offset:4px}
 @keyframes curva{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes anuncio{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes resultado{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .gb{animation:gb 5s ease-in-out infinite;transform-origin:216px 0}
 .ga{animation:ga 5s ease-in-out infinite}
 @keyframes gb{0%{transform:scaleX(0)}30%,100%{transform:none}}
@@ -20,8 +20,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #8AB4FF;outline-offset:3p
 .opcao{box-shadow:inset 0 0 0 1px #DCDAD3}
 .opcao:has(:checked){box-shadow:inset 0 0 0 2px #2457FF}
 .opcao:has(:focus-visible){outline:3px solid #2457FF;outline-offset:2px}
-.vivo .ads-curva{animation:curva 2.4s cubic-bezier(.4,0,.2,1) both}
-.vivo .ads-anuncio{animation:anuncio .6s ease-out 1.5s both}
+.vivo .grafico{animation:curva 2.4s cubic-bezier(.4,0,.2,1) both}
+.vivo .resultado{animation:resultado .6s ease-out 1.5s both}
 @media (hover:hover){a:hover,button:hover{opacity:.86}}
 a:active,button:active{opacity:.75}
 
@@ -79,23 +79,23 @@ body{color:#F2F2EF;font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip
 .oferta ul{list-style:none;margin:0;padding:0;font-size:18px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.4)}
 .oferta li{padding:12px 0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 0 0/100% 1px no-repeat}
 
-.ads{display:grid;gap:28px}
-.ads>*{min-width:0}
+.procura{display:grid;gap:28px}
+.procura>*{min-width:0}
 .busca{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:60px;padding:12px 20px;border-radius:32px;background:#fff;color:#0F1E57}
 .busca svg{flex:none}
 .busca>span{min-width:0;font-size:18px;white-space:nowrap;overflow:hidden}
 .busca i{display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:#2457FF}
-.ads-anuncio{margin-top:12px;padding:18px 20px;border-radius:20px;background:#16171C;border:1px solid #2A2C34}
-.ads-anuncio p{margin:4px 0 0;font-size:16px;color:#B9BBC4}
-.ads-anuncio p:first-child{margin:0;font-size:15px;font-weight:600;color:#8AB4FF}
-.ads-anuncio p:nth-child(2){font:600 21px/1.25 'Schibsted Grotesk',Arial,sans-serif;color:#F2F2EF}
+.resultado{margin-top:12px;padding:18px 20px;border-radius:20px;background:#16171C;border:1px solid #2A2C34}
+.resultado p{margin:4px 0 0;font-size:16px;color:#B9BBC4}
+.resultado p:first-child{margin:0;font-size:15px;font-weight:600;color:#8AB4FF}
+.resultado p:nth-child(2){font:600 21px/1.25 'Schibsted Grotesk',Arial,sans-serif;color:#F2F2EF}
 .numeros{margin-top:36px;border-bottom:1px solid #2A2C34}
 .numeros>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #2A2C34}
 .numeros p{margin:0;font-size:16px;line-height:1.35;color:#B9BBC4;text-align:right}
 .numeros p:first-child{font-size:clamp(26px,8vw,34px);line-height:1;letter-spacing:-.035em;white-space:nowrap;text-align:left;color:#F2F2EF}
 figure{margin:32px 0 0}
-.ads-curva{border-bottom:1px solid #2A2C34}
-.ads-curva svg{display:block;width:100%;height:clamp(150px,22vw,290px)}
+.grafico{border-bottom:1px solid #2A2C34}
+.grafico svg{display:block;width:100%;height:clamp(150px,22vw,290px)}
 .anos{display:flex;justify-content:space-between;margin-top:8px;font-size:16px;color:#B9BBC4}
 figcaption{margin-top:8px;font-size:16px;color:#B9BBC4;text-wrap:balance}
 
@@ -168,9 +168,9 @@ body{font-size:18px}
 .oferta{grid-template-columns:1.15fr 1fr;align-items:end;gap:64px}
 .preco{font-size:clamp(140px,15vw,208px)}
 .branco,.duas .botao{min-height:60px}
-.ads{grid-template-columns:1.08fr 1fr;align-items:center;gap:64px}
+.procura{grid-template-columns:1.08fr 1fr;align-items:center;gap:64px}
 .busca{min-height:64px;padding:12px 24px}
-.ads-anuncio{padding:20px 24px}
+.resultado{padding:20px 24px}
 .duas{grid-template-columns:5fr 6fr;gap:64px;align-items:start}
 .opcao{min-height:68px;padding:12px 18px}
 .opcao b{font-size:19px}

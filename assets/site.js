@@ -14,15 +14,15 @@ if (pedir) {
 }
 
 /* Animação do Google Ads */
-const ads = document.getElementById('google-ads');
-if (ads && !calmo && 'IntersectionObserver' in window) {
+const secao = document.getElementById('busca-google');
+if (secao && !calmo && 'IntersectionObserver' in window) {
   const busca = document.getElementById('busca');
   const frase = busca.textContent;
-  const numeros = [...ads.querySelectorAll('[data-numero]')];
+  const numeros = [...secao.querySelectorAll('[data-numero]')];
   const olho = new IntersectionObserver((vistos) => {
     if (!vistos.some((v) => v.isIntersecting)) return;
     olho.disconnect();
-    ads.classList.add('vivo');
+    secao.classList.add('vivo');
     const inicio = performance.now();
     const passo = (agora) => {
       const t = Math.min(Math.max((agora - inicio) / 2400, 0), 1);
@@ -35,7 +35,7 @@ if (ads && !calmo && 'IntersectionObserver' in window) {
     };
     requestAnimationFrame(passo);
   }, { rootMargin: '0px 0px -20% 0px' });
-  olho.observe(ads);
+  olho.observe(secao);
 }
 
 /* Blocos entram na rolagem. Cada linha: seletor do grupo */
