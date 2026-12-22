@@ -38,6 +38,30 @@ if (ads && !calmo && 'IntersectionObserver' in window) {
   olho.observe(ads);
 }
 
+/* Blocos entram na rolagem. Cada linha: seletor do grupo */
+if (!calmo && 'IntersectionObserver' in window) {
+  const entra = new IntersectionObserver((vistos) => {
+    vistos.filter((v) => v.isIntersecting).forEach(({ target }) => {
+      entra.unobserve(target);
+      const itens = target.matches('[data-grupo]') ? [...target.children] : [target];
+      itens.forEach((i) => i.classList.remove('espera'));
+      setTimeout(() => itens.forEach((i) => i.classList.remove('entra')), 1400);
+      if (target.scrollWidth > target.clientWidth + 40) target.classList.add('puxa');
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-entra], [data-grupo]').forEach((alvo) => {
+    const itens = alvo.matches('[data-grupo]') ? [...alvo.children] : [alvo];
+    if (alvo.getBoundingClientRect().top > innerHeight) {
+      itens.forEach((i, n) => {
+        i.style.setProperty('--n', n % 6);
+        i.classList.add('espera');
+      });
+      requestAnimationFrame(() => itens.forEach((i) => i.classList.add('entra')));
+    }
+    entra.observe(alvo);
+  });
+}
+
 /* Carrossel do link da bio */
 const trilho = document.getElementById('trilho');
 document.querySelectorAll('[data-mover]').forEach((b) => b.addEventListener('click', () => {
