@@ -22,7 +22,7 @@ Cada push na `main` publica de novo.
 
 ## Pastas
 
-* `assets/img`: capas dos projetos
+* `assets/img`: capas dos projetos em WebP, com 480 e 808 pixels de largura
 * `assets/fonts`: Schibsted Grotesk, Inter e Instrument Serif, com licença SIL Open Font License
-* `assets/style.css`: fontes, animações e estados
-* `assets/site.js`: escolha do serviço, animação e carrossel
+* `assets/style.css`: base para celular, depois tablet (700px) e computador (960px)
+* `assets/site.js`: escolha do serviço, animação, carrossel e botão fixo no celular

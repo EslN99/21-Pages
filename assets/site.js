@@ -44,3 +44,14 @@ document.querySelectorAll('[data-mover]').forEach((b) => b.addEventListener('cli
   const passo = trilho.firstElementChild.getBoundingClientRect().width + 12;
   trilho.scrollBy({ left: b.dataset.mover * passo, behavior: calmo ? 'auto' : 'smooth' });
 }));
+
+/* Botão fixo no celular */
+const barra = document.getElementById('barra');
+if (barra && 'IntersectionObserver' in window) {
+  const naTela = new Set();
+  const vigia = new IntersectionObserver((vistos) => {
+    vistos.forEach((v) => (v.isIntersecting ? naTela.add(v.target) : naTela.delete(v.target)));
+    barra.classList.toggle('visivel', naTela.size === 0);
+  });
+  document.querySelectorAll('[data-sem-barra], .rodape').forEach((s) => vigia.observe(s));
+}

@@ -7,11 +7,10 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#0B0C10}
 h1,h2,h3,p,li{text-wrap:balance}
-a{color:inherit;text-decoration:none}a:hover{opacity:.86}
+a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid #8AB4FF;outline-offset:4px}
 @keyframes curva{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes anuncio{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-button:hover{opacity:.86}
 .gb{animation:gb 5s ease-in-out infinite;transform-origin:216px 0}
 .ga{animation:ga 5s ease-in-out infinite}
 @keyframes gb{0%{transform:scaleX(0)}30%,100%{transform:none}}
@@ -23,3 +22,156 @@ a:focus-visible,button:focus-visible{outline:3px solid #8AB4FF;outline-offset:3p
 .opcao:has(:focus-visible){outline:3px solid #2457FF;outline-offset:2px}
 .vivo .ads-curva{animation:curva 2.4s cubic-bezier(.4,0,.2,1) both}
 .vivo .ads-anuncio{animation:anuncio .6s ease-out 1.5s both}
+@media (hover:hover){a:hover,button:hover{opacity:.86}}
+a:active,button:active{opacity:.75}
+
+/* Landing page: base para celular */
+html{-webkit-text-size-adjust:100%}
+body{color:#F2F2EF;font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.faixa{box-sizing:border-box;max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.bloco{padding-top:56px;padding-bottom:56px}
+.claro{background:#F4F2ED;color:#0F1E57}
+.faixa h1,.faixa h2,.faixa h3,.preco,.numeros p:first-child,summary,.opcao b{font-family:'Schibsted Grotesk',Arial,sans-serif;font-weight:600}
+.faixa h1,.faixa h2,.faixa h3{margin:0}
+.faixa h1{font-size:clamp(40px,11.4vw,56px);line-height:1;letter-spacing:-.035em}
+.faixa h2{font-size:clamp(34px,9.4vw,44px);line-height:1.05;letter-spacing:-.035em}
+.faixa h1 em,.faixa h2 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.08em;letter-spacing:-.01em;color:#8AB4FF;white-space:nowrap}
+.claro h2 em{color:#1A45E0}
+.apoio{margin:14px 0 0;max-width:40ch;color:#B9BBC4}
+.claro .apoio,.nota{color:#46507A}
+.nota{margin:12px 0 0;font-size:16px}
+.botao{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;padding:14px 24px;border-radius:12px;background:#2457FF;color:#fff;font-size:18px;font-weight:600;touch-action:manipulation}
+.contorno{background:none;border:2px solid #B9BBC4}
+.branco{margin-top:24px;background:#fff;color:#0F1E57}
+
+.topo{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.topo img,.rodape img{display:block;height:auto}
+.topo img{width:132px}
+.topo a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600}
+
+.hero{padding-top:28px;padding-bottom:48px}
+.hero p{margin:20px 0 0;font-size:19px;color:#B9BBC4}
+.hero strong{color:#F2F2EF;font-weight:600;white-space:nowrap}
+.acoes{display:grid;gap:12px;margin-top:28px}
+.simbolo{display:none}
+
+.portfolio{display:grid;gap:24px}
+.projetos{display:flex;gap:14px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.projetos::-webkit-scrollbar{display:none}
+.projetos:focus-visible{outline:3px solid #2457FF;outline-offset:4px}
+.projeto{flex:0 0 84%;scroll-snap-align:start}
+.projeto img{display:block;width:100%;height:auto;border-radius:20px}
+.projeto h3{margin-top:14px;font-size:21px;line-height:1.25}
+.projeto p{margin:2px 0 0;font-size:16px;color:#46507A}
+.todos{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1A45E0;text-decoration:underline;text-underline-offset:5px}
+
+.etapas{margin-top:28px}
+.etapas>div{border-top:1px solid #2A2C34;padding:18px 0}
+.etapas>div:last-child{padding-bottom:0}
+.etapas h3{font-size:22px;line-height:1.25}
+.etapas p{margin:4px 0 0;color:#B9BBC4}
+
+#oferta{background:#2457FF;color:#fff}
+.oferta{display:grid;gap:32px}
+.oferta h2{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.03em}
+.preco{margin:8px 0 0;font-size:clamp(104px,32vw,150px);line-height:.92;letter-spacing:-.05em;white-space:nowrap}
+.preco span{font-size:.36em;letter-spacing:-.03em;vertical-align:1.05em;margin-right:.12em}
+.oferta ul{list-style:none;margin:0;padding:0;font-size:18px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.4)}
+.oferta li{padding:12px 0;border-top:1px solid rgba(255,255,255,.4)}
+
+.ads{display:grid;gap:28px}
+.ads>*{min-width:0}
+.busca{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:60px;padding:12px 20px;border-radius:32px;background:#fff;color:#0F1E57}
+.busca svg{flex:none}
+.busca>span{min-width:0;font-size:18px;white-space:nowrap;overflow:hidden}
+.busca i{display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:#2457FF}
+.ads-anuncio{margin-top:12px;padding:18px 20px;border-radius:20px;background:#16171C;border:1px solid #2A2C34}
+.ads-anuncio p{margin:4px 0 0;font-size:16px;color:#B9BBC4}
+.ads-anuncio p:first-child{margin:0;font-size:15px;font-weight:600;color:#8AB4FF}
+.ads-anuncio p:nth-child(2){font:600 21px/1.25 'Schibsted Grotesk',Arial,sans-serif;color:#F2F2EF}
+.numeros{margin-top:36px;border-bottom:1px solid #2A2C34}
+.numeros>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #2A2C34}
+.numeros p{margin:0;font-size:16px;line-height:1.35;color:#B9BBC4;text-align:right}
+.numeros p:first-child{font-size:clamp(26px,8vw,34px);line-height:1;letter-spacing:-.035em;white-space:nowrap;text-align:left;color:#F2F2EF}
+figure{margin:32px 0 0}
+.ads-curva{border-bottom:1px solid #2A2C34}
+.ads-curva svg{display:block;width:100%;height:clamp(150px,22vw,290px)}
+.anos{display:flex;justify-content:space-between;margin-top:8px;font-size:16px;color:#B9BBC4}
+figcaption{margin-top:8px;font-size:16px;color:#B9BBC4;text-wrap:balance}
+
+.duas{display:grid;gap:24px}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0;color-scheme:light}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opcao{display:flex;align-items:center;gap:14px;box-sizing:border-box;min-height:64px;padding:10px 16px;margin-bottom:8px;border-radius:12px;background:#fff;cursor:pointer;touch-action:manipulation}
+.opcao input{flex:none;width:22px;height:22px;margin:0;accent-color:#2457FF}
+.opcao span{min-width:0;font-size:16px;line-height:1.4;color:#46507A;text-wrap:balance}
+.opcao b{display:block;font-size:18px;line-height:1.3;color:#0F1E57}
+
+.faq{border-bottom:1px solid #2A2C34}
+details{border-top:1px solid #2A2C34}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;box-sizing:border-box;padding:14px 0;font-size:19px;line-height:1.3;list-style:none;cursor:pointer;touch-action:manipulation}
+summary span{text-wrap:balance}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(#8AB4FF,#8AB4FF) center/18px 2px no-repeat,linear-gradient(#8AB4FF,#8AB4FF) center/2px 18px no-repeat}
+[open]>summary::after{background-size:18px 2px,0 0}
+summary:focus-visible{outline:3px solid #8AB4FF;outline-offset:3px}
+details p{margin:0;padding:0 0 20px;max-width:56ch;color:#B9BBC4}
+
+.rodape{padding-top:32px;padding-bottom:calc(32px + env(safe-area-inset-bottom));font-size:16px}
+.rodape img{width:130px}
+.rodape>div{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
+.rodape a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Botão fixo no celular: some quando já há um botão na tela */
+.barra{position:fixed;inset:auto 0 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#0B0C10;border-top:1px solid #2A2C34;visibility:hidden;transform:translateY(100%);transition:transform .25s ease-out,visibility .25s}
+.barra.visivel{visibility:visible;transform:none}
+.barra .botao{min-height:52px;padding:12px 24px;max-width:480px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.barra{transition:none}}
+
+/* Tablet */
+@media (min-width:700px){
+.faixa{padding-left:40px;padding-right:40px}
+.bloco{padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(64px,7vw,104px)}
+.faixa h1{font-size:clamp(56px,6.2vw,84px)}
+.faixa h2{font-size:clamp(44px,4.6vw,64px)}
+.oferta h2{font-size:clamp(28px,3vw,40px)}
+.topo{padding-top:24px;padding-bottom:24px}
+.topo img{width:150px}
+.acoes{grid-template-columns:1.2fr 1fr;max-width:440px;margin-top:36px}
+.acoes .botao{font-size:17px}
+.portfolio{grid-template-columns:1fr auto;align-items:end;gap:48px 40px}
+.todos{grid-area:1/2}
+.projetos{grid-area:2/1/3/3;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:40px 24px;margin:0;padding:0;overflow:visible}
+.projeto h3{margin-top:16px;font-size:22px}
+.etapas,.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px}
+.etapas{margin-top:40px}
+.etapas>div{padding:24px 0 8px}
+.etapas h3{font-size:24px}
+.oferta ul{font-size:20px}
+.oferta li{padding:14px 0}
+.numeros{margin-top:clamp(48px,5vw,72px);padding-top:32px;border:0;border-top:1px solid #2A2C34}
+.numeros>div{display:block;padding:0;border:0}
+.numeros p{margin-top:10px;text-align:left;font-size:18px}
+.numeros p:first-child{margin:0;font-size:clamp(34px,4vw,54px)}
+figure{margin-top:40px}
+summary{font-size:21px;padding:18px 0}
+.rodape{display:flex;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:40px}
+.rodape>div{margin:0}
+.barra{display:none}
+}
+/* Computador */
+@media (min-width:960px){
+body{font-size:18px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:64px;padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(64px,7vw,104px)}
+.hero p{margin-top:28px;font-size:20px}
+.simbolo{display:block;width:clamp(200px,30vw,420px);height:auto;justify-self:center}
+.oferta{grid-template-columns:1.15fr 1fr;align-items:end;gap:64px}
+.preco{font-size:clamp(140px,15vw,208px)}
+.branco,.duas .botao{min-height:60px}
+.ads{grid-template-columns:1.08fr 1fr;align-items:center;gap:64px}
+.busca{min-height:64px;padding:12px 24px}
+.ads-anuncio{padding:20px 24px}
+.duas{grid-template-columns:5fr 6fr;gap:64px;align-items:start}
+.opcao{min-height:68px;padding:12px 18px}
+.opcao b{font-size:19px}
+}
