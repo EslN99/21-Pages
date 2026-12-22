@@ -1,0 +1,25 @@
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/schibsted-600.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-600.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/instrument-italic.woff2') format('woff2')}
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0C10}
+h1,h2,h3,p,li{text-wrap:balance}
+a{color:inherit;text-decoration:none}a:hover{opacity:.86}
+a:focus-visible{outline:3px solid #8AB4FF;outline-offset:4px}
+@keyframes curva{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes anuncio{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+button:hover{opacity:.86}
+.gb{animation:gb 5s ease-in-out infinite;transform-origin:216px 0}
+.ga{animation:ga 5s ease-in-out infinite}
+@keyframes gb{0%{transform:scaleX(0)}30%,100%{transform:none}}
+@keyframes ga{0%,34%{opacity:0;transform:translateY(40px)}46%,100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gb,.ga{animation:none}html{scroll-behavior:auto}}
+a:focus-visible,button:focus-visible{outline:3px solid #8AB4FF;outline-offset:3px}
+.opcao{box-shadow:inset 0 0 0 1px #DCDAD3}
+.opcao:has(:checked){box-shadow:inset 0 0 0 2px #2457FF}
+.opcao:has(:focus-visible){outline:3px solid #2457FF;outline-offset:2px}
+.vivo .ads-curva{animation:curva 2.4s cubic-bezier(.4,0,.2,1) both}
+.vivo .ads-anuncio{animation:anuncio .6s ease-out 1.5s both}
