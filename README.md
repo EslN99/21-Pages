@@ -7,9 +7,9 @@ Landing page e link da bio da 21pages. HTML, CSS e JavaScript puros, sem build.
 | Landing page | `index.html` | `/` |
 | Link da bio | `links.html` | `/links` |
 
-## Trocar o contato
+## Trocar o WhatsApp
 
-Abra `assets/site.js` e preencha `WHATSAPP` só com números. Vazio, os botões abrem o direct do Instagram.
+O número é `5512981060421`. Para mudar, busque e substitua em `index.html` e `links.html`.
 
 ## Publicar na Vercel
 
@@ -25,4 +25,4 @@ Cada push na `main` publica de novo.
 * `assets/img`: capas dos projetos
 * `assets/fonts`: Schibsted Grotesk, Inter e Instrument Serif, com licença SIL Open Font License
 * `assets/style.css`: fontes, animações e estados
-* `assets/site.js`: contato, escolha do serviço, animação e carrossel
+* `assets/site.js`: escolha do serviço, animação e carrossel

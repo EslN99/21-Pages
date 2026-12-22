@@ -1,38 +1,16 @@
-/* CONTATO
-   Coloque o WhatsApp comercial só com números. Exemplo: 5512999999999
-   Vazio, os botões abrem o direct do Instagram. */
-const WHATSAPP = '';
-const DIRECT = 'https://ig.me/m/21pages.web';
-
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const zap = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
-/* Botões de contato */
-document.querySelectorAll('[data-contato]').forEach((a) => {
-  a.href = WHATSAPP ? zap('Olá! Vim pelo site da 21pages e quero conversar.') : DIRECT;
-});
-
-/* Escolha do serviço */
+/* Escolha do serviço: troca a mensagem do WhatsApp */
 const pedir = document.querySelector('[data-escolha]');
 if (pedir) {
-  const aviso = document.getElementById('aviso');
-  const mensagem = () => `Olá! Quero um orçamento: ${document.querySelector('[name=opcao]:checked').value}.`;
   const atualizar = () => {
-    if (!WHATSAPP) return;
-    pedir.href = zap(mensagem());
-    aviso.textContent = 'Abre no WhatsApp, com a mensagem pronta.';
+    const servico = document.querySelector('[name=opcao]:checked').value;
+    const link = new URL(pedir.href);
+    link.search = `text=${encodeURIComponent(`Olá! Quero um orçamento: ${servico}.`)}`;
+    pedir.href = link;
   };
   document.querySelectorAll('[name=opcao]').forEach((i) => i.addEventListener('change', atualizar));
   atualizar();
-  pedir.addEventListener('click', () => {
-    if (WHATSAPP) return;
-    const texto = mensagem();
-    const manual = () => { aviso.textContent = `Escreva: ${texto}`; };
-    if (!navigator.clipboard) return manual();
-    navigator.clipboard.writeText(texto).then(() => {
-      aviso.textContent = 'Mensagem copiada. É só colar na conversa.';
-    }, manual);
-  });
 }
 
 /* Animação do Google Ads */
