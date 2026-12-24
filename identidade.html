@@ -556,7 +556,7 @@ document.addEventListener("click", ev => {
   if(b.dataset.cor) return guardaCor(b.dataset.cor);
   if(b.dataset.tira) return (E.cores=E.cores.filter(c=>c!==b.dataset.tira), salva(), pintaCores(), pintaImgs());
   if(b.dataset.ir) return ir(+b.dataset.ir);
-  if("levar" in b.dataset) return envio.salvar().then(()=>navigator.clipboard.writeText(envio.link())).then(()=>toast("Link copiado. Abra em qualquer aparelho."),()=>prompt("Copie o link",envio.link()));
+  if("levar" in b.dataset) return envio.salvar(), navigator.clipboard.writeText(envio.link()).then(()=>toast("Link copiado. Abra em qualquer aparelho."),()=>prompt("Copie o link",envio.link()));
   const r = b.closest(".ref");
   if(r){ const i=+r.dataset.i; if(b.dataset.tag){ const m=E.imgs[i], t=b.dataset.tag; m.tags = m.tags.includes(t)?m.tags.filter(x=>x!==t):[...m.tags,t]; b.setAttribute("aria-pressed",m.tags.includes(t)); } else { Envio.apagar(E.imgs[i].id); E.imgs.splice(i,1); $("#erroImg").textContent=""; pintaImgs(); pintaCores(); } salva(); }
 });

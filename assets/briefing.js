@@ -534,7 +534,7 @@ $('zerar').addEventListener('click', () => {
 addEventListener('beforeunload', (e) => { if (ocupado) e.preventDefault(); });
 $('falha-zap').addEventListener('click', () => terminar(false, camposArquivo().reduce((n, c) => n + (A[c.id] || []).length, 0)));
 $('levar').addEventListener('click', async () => {
-  await envio.salvar();
+  envio.salvar(); /* sem esperar: o navegador só deixa copiar logo após o toque */
   try { await navigator.clipboard.writeText(envio.link()); $('levar').textContent = 'Link copiado'; }
   catch { prompt('Copie o link', envio.link()); }
   setTimeout(() => { $('levar').textContent = 'Copiar link para continuar depois'; }, 3000);

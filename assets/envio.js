@@ -53,7 +53,7 @@ window.Envio = (() => {
     try { id = localStorage.getItem(CH) || ''; } catch { /* sem armazenamento */ }
     const usarId = (v) => { id = v; try { localStorage.setItem(CH, v); } catch { /* sem armazenamento */ } };
     if (!/^[0-9a-f]{32}$/.test(id)) usarId(novoId());
-    let rodando = false, denovo = false, pendente = false, fechado = false, falhas = 0, relogio;
+    let rodando = false, denovo = false, pendente = false, fechado = false, existe = false, falhas = 0, relogio;
 
     const pacote = (p, final) => ({ acao: 'salvar', form, id, cliente, final, v: Date.now(), nome: p.nome, contato: p.contato, etapa: p.etapa, respostas: p.respostas, estado: final ? undefined : p.estado, arquivos: final ? p.arquivos.map((a) => a.id) : undefined });
     async function mandarArquivos(lista, vezes, andar = () => {}) {
@@ -79,6 +79,7 @@ window.Envio = (() => {
           if (!p) return;
           avisar('salvando');
           await chamar(pacote(p, false));
+          existe = true;
           await mandarArquivos(p.arquivos, 1);
         } while (denovo && !fechado);
         pendente = false; falhas = 0; avisar('salvo');
@@ -116,7 +117,8 @@ window.Envio = (() => {
         while (rodando) await espera(200);
         try {
           const p = montar(true);
-          await chamar(pacote(p, false), 3);
+          /* A pasta precisa existir antes dos arquivos */
+          if (!existe && p.arquivos.some((a) => !a.enviado())) await chamar(pacote(p, false), 3);
           await mandarArquivos(p.arquivos, 3, andar);
           await chamar(pacote(p, true), 3);
           pendente = false;
