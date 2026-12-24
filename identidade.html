@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0C10">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://21-pages.vercel.app/assets/img/identidade-og.png">
+<meta property="og:title" content="Vamos dar um rosto à sua marca">
+<meta property="og:description" content="Conte seu gosto em logo, cores e estilo. Quase tudo é só tocar.">
+<title>Briefing de marca | 21pages</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Cormorant+Garamond:wght@500&family=Jost:wght@400&family=Lora:wght@500&family=Nunito:wght@700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:600;font-display:swap;src:url(assets/fonts/schibsted-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(assets/fonts/inter-600.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-italic.woff2) format('woff2')}
+:root{--noite:#0B0C10;--azul:#2457FF;--azul2:#1A45E0;--ceu:#8AB4FF;--papel:#F4F2ED;--marinho:#0F1E57;--texto:#46507A;--linha:#DCDAD3;--erro:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--marinho);font:400 17px/1.5 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:none;border:0}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:'Schibsted Grotesk',Arial,sans-serif;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(32px,8vw,46px);line-height:1.05;letter-spacing:-.035em}
+h3,legend{font:600 20px/1.3 'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.01em}
+.w{max-width:860px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.ajuda{color:var(--texto);font-size:16px;margin-top:4px;text-wrap:pretty}
+
+/* Topo */
+.topo{background:var(--noite);color:#F2F2EF}
+.topo>.w:first-child{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.topo img{display:block;width:132px;height:auto}
+#cliente{font-size:15px;color:#B9BBC4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog{display:flex;gap:4px;background:var(--noite);padding-bottom:16px}
+.prog i{flex:1;height:4px;border-radius:2px;background:#2A2C34;transition:background .3s}
+.prog i.ok{background:var(--ceu)}
+.prog i.now{background:var(--azul)}
+
+/* Abertura */
+body.escuro{background:var(--noite)}
+.abre{color:#F2F2EF;padding:48px 0 40px}
+.abre h1{font-size:clamp(42px,11.5vw,76px);line-height:1;letter-spacing:-.035em}
+.abre em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.08em;letter-spacing:-.01em;color:var(--ceu)}
+.abre p{margin-top:20px;font-size:19px;color:#B9BBC4;max-width:40ch}
+.abre ul{list-style:none;margin-top:36px;border-bottom:1px solid #2A2C34}
+.abre li{padding:14px 0;border-top:1px solid #2A2C34;color:#B9BBC4}
+.abre li b{color:#F2F2EF;font-weight:600}
+
+/* Etapas */
+.etapa{display:none;padding:36px 0 140px}
+.etapa.on{display:block}
+.etapa>.ajuda{font-size:18px;margin-top:12px;max-width:56ch}
+.bloco{border:0;margin-top:40px;min-width:0}
+.bloco legend{padding:0}
+.campo{margin-top:24px}
+.campo label{display:block;font-weight:600;margin-bottom:8px}
+.campo label small{font-weight:400;font-size:15px;color:var(--texto)}
+.campo input,.campo textarea{width:100%;font-size:17px;background:#fff;border:1px solid #8E93AB;border-radius:12px;padding:14px 16px;min-height:54px}
+.campo textarea{min-height:100px;resize:vertical;display:block}
+.campo ::placeholder{color:#6C7391;opacity:1}
+.campo .ruim{border-color:var(--erro);box-shadow:0 0 0 1px var(--erro)}
+.erro{color:var(--erro);font-size:16px;margin-top:12px}
+.dupla{display:grid;gap:0 20px}
+
+/* Escolhas */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px var(--linha);min-height:48px;padding:10px 16px;font-size:16px;text-align:left;display:inline-flex;align-items:center;gap:10px}
+.chip i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,30,87,.2)}
+[aria-pressed=true].chip,.carta[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--azul);background:#E8EEFF}
+.chip[aria-pressed=true]{color:var(--azul2);font-weight:600}
+
+/* Escala de cinco pontos */
+.esc{border:0;margin-top:12px;background:#fff;border-radius:16px;padding:16px;min-width:0}
+.esc .polos{display:flex;justify-content:space-between;gap:12px}
+.polo{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;line-height:1.25;min-width:0;transition:opacity .2s}
+.polo:last-child{flex-direction:row-reverse;text-align:right}
+.polo svg{width:38px;height:38px;flex:none}
+.pts{display:flex;justify-content:space-between;position:relative;margin-top:8px}
+.pts::before{content:"";position:absolute;left:22px;right:22px;top:50%;height:2px;margin-top:-1px;background:var(--linha)}
+.pts label{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.pts input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #8E93AB;cursor:pointer;transition:transform .15s}
+.pts input:checked{background:var(--azul);border-color:var(--azul);transform:scale(1.35)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Estilos */
+.estilos{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 12px;margin-top:24px}
+.estilo{min-width:0;display:flex;flex-direction:column}
+.quadro{display:grid;grid-template:1fr 1fr/1.55fr 1fr;gap:4px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;transition:opacity .2s}
+.quadro>*{min-width:0;min-height:0;overflow:hidden}
+.quadro .nm{grid-row:1/3;display:grid;place-items:center;padding:8px;text-align:center;container-type:inline-size}
+.quadro svg{width:100%;height:100%;display:block}
+.vivo{font-size:min(var(--b,34px),calc(100cqi / (var(--n,8) * var(--k,.6))));line-height:1.15;white-space:pre;text-align:center;display:block}
+.lado .vivo{text-align:left}
+.estilo h3{font-size:17px;margin-top:10px}
+.estilo p{font-size:15px;line-height:1.35;color:var(--texto)}
+.voto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:10px}
+.voto button{min-height:44px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha);font-size:15px;line-height:1.15;padding:4px}
+.voto [data-v="1"][aria-pressed=true]{background:var(--azul);color:#fff;box-shadow:none;font-weight:600}
+.voto [data-v="-1"][aria-pressed=true]{background:var(--marinho);color:#fff;box-shadow:none;font-weight:600}
+.estilo.nao .quadro{opacity:.3}
+
+/* Pinterest */
+.pin{background:var(--marinho);color:#fff;border-radius:20px;padding:24px 20px;margin-top:28px}
+.pin p{color:#C2D5FF;margin-top:8px;font-size:16px}
+.pin .chip{background:#fff;color:var(--marinho);box-shadow:none;text-decoration:none}
+.pin :focus-visible{outline-color:#fff}
+.pin .lk{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-weight:600;text-underline-offset:4px}
+
+/* Abas */
+.abas{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border-bottom:1px solid #B9BBC4}
+.abas button{min-height:52px;font-weight:600;color:var(--texto);border-bottom:3px solid transparent;margin-bottom:-1px}
+.abas [aria-selected=true]{color:var(--azul2);border-color:var(--azul)}
+.painel{padding-top:20px}
+.solta{display:grid;place-items:center;align-content:center;gap:4px;width:100%;min-height:150px;border:2px dashed #8E93AB;border-radius:16px;background:#fff;text-align:center;padding:20px;cursor:pointer}
+.solta b{color:var(--azul2);font-size:18px}
+.solta span{font-size:16px;color:var(--texto)}
+.solta.cima{border-color:var(--azul);background:#E8EEFF}
+.solta:focus-within{outline:3px solid var(--azul);outline-offset:2px}
+.solta.menor{min-height:96px;margin-top:16px}
+.mural{columns:2;column-gap:12px;margin-top:20px}
+.ref{break-inside:avoid;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:12px;position:relative}
+.ref img{display:block;width:100%;height:auto;min-height:56px}
+.ref .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;background:rgba(11,12,16,.78);color:#fff;font-size:24px;line-height:1}
+.ref div{padding:10px}
+#muralLogo img,.tiras .lg{background:#9A9FA8;object-fit:contain;padding:8px}
+.ref p{font-size:15px;color:var(--texto);line-height:1.3}
+.mini{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0!important}
+.mini .chip{min-height:40px;padding:6px 10px;font-size:15px;border-radius:9px}
+.gotas{display:flex;gap:4px;padding:8px 0 0!important}
+.gotas button{flex:1;height:40px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(15,30,87,.18);min-width:0}
+.gotas [aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--azul)}
+.minhas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.cor{width:92px;border-radius:14px;overflow:hidden;background:#fff;text-align:center;font-size:15px}
+.cor i{display:block;height:68px;box-shadow:inset 0 0 0 1px rgba(15,30,87,.12)}
+.cor button{width:100%;min-height:44px;color:var(--azul2);font-weight:600}
+.cor span{display:block;padding-top:6px}
+.addcor{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:16px}
+.addcor input[type=color]{width:72px;height:54px;padding:4px;border:1px solid #8E93AB;border-radius:12px;background:#fff;cursor:pointer}
+.addcor input[type=text]{flex:1 1 120px;min-width:0;border:1px solid #8E93AB;border-radius:12px;padding:0 16px;height:54px;background:#fff}
+
+/* Cartas: paletas, logos e letras */
+.cartas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.carta{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--linha);padding:10px;text-align:left;min-width:0;display:block}
+.carta b{display:block;font-size:16px;line-height:1.3;font-weight:600;padding:10px 4px 2px}
+.carta small{display:block;font-size:15px;line-height:1.35;color:var(--texto);padding:0 4px 4px}
+.pal{display:flex;height:84px;border-radius:9px;overflow:hidden}
+.pal i{flex:1}.pal i:first-child{flex:2}
+.palco{height:104px;display:grid;place-items:center;border-radius:9px;background:#F6F6F4;color:#14161F;container-type:inline-size;overflow:hidden;padding:0 10px}
+.palco>*{max-width:100%}
+.palco svg{display:block}
+.lado{display:flex;align-items:center;gap:8px}
+
+/* Revisão */
+.rev{margin-top:28px;background:#fff;border-radius:16px;padding:4px 20px}
+.rev section{padding:18px 0;border-top:1px solid var(--linha)}
+.rev section:first-child{border:0}
+.rev header{display:flex;justify-content:space-between;align-items:center}
+.rev header button{min-height:44px;padding:0 4px;color:var(--azul2);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.rev dl{display:grid;gap:8px;font-size:16px}
+.rev dt{color:var(--texto);font-size:15px}
+.rev dd{overflow-wrap:anywhere}
+.tiras{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tiras i{width:36px;height:36px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(15,30,87,.15)}
+.tiras img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+
+/* Navegação */
+.nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--papel);border-top:1px solid var(--linha)}
+.escuro .nav{background:var(--noite);border-color:#2A2C34}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:12px;background:var(--azul);color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.vaz{background:none;color:var(--marinho);box-shadow:inset 0 0 0 2px var(--marinho)}
+.nav #volta{padding:12px 16px}
+.meio{text-align:center;line-height:1.25;min-width:0}
+.meio:has(#conta:empty){display:none}
+#salvamento{display:block;font-size:14px;color:var(--texto)}
+.levar{display:block;min-height:44px;margin:32px auto 0;color:var(--azul2);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.semimg{display:grid;place-items:center;min-height:110px;background:#E8EEFF;padding:12px 50px 12px 12px;font-size:15px}
+#conta{font-size:15px;color:var(--texto)}
+.escuro .nav .w{justify-content:stretch}
+.escuro #vai{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--marinho);color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;opacity:0;pointer-events:none;transition:.2s;z-index:9;width:max-content;max-width:calc(100vw - 40px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Final */
+.fim{color:#F2F2EF}
+.fim h2{font-size:clamp(40px,11vw,68px)}
+.fim>p{color:#B9BBC4;font-size:18px;margin-top:16px;max-width:46ch}
+.falta{background:#fff;color:var(--marinho);border-radius:20px;padding:24px 20px;margin-top:32px}
+.falta p{color:var(--texto);margin:6px 0 18px}
+.falta .btn{width:100%}
+.fim ol{margin-top:36px;list-style:none;counter-reset:n;border-bottom:1px solid #2A2C34}
+.fim li{border-top:1px solid #2A2C34;padding:14px 0;display:flex;gap:16px;counter-increment:n}
+.fim li::before{content:counter(n);color:var(--ceu);font-weight:600}
+
+@media(max-width:359px){.polo{font-size:15px;gap:6px}.polo svg{width:28px;height:28px}.esc{padding:14px 12px}}
+@media(min-width:700px){
+ .dupla{grid-template-columns:1fr 1fr}
+ .estilos{grid-template-columns:repeat(4,1fr);gap:28px 16px}
+ .voto{grid-template-columns:1fr}
+ .cartas{grid-template-columns:repeat(3,1fr)}
+ .mural{columns:3}
+ .pin,.falta{padding:32px}
+ .falta .btn{width:auto}
+ .etapa{padding-top:56px}
+ .esc{display:grid;grid-template-columns:1fr;padding:18px 24px}
+ .escuro #vai{flex:none}
+}
+@media(hover:hover){.btn:hover,.chip:hover,.carta:hover,.voto button:hover{filter:brightness(.96)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="w"><a href="https://21-pages.vercel.app" target="_blank" rel="noopener" aria-label="21pages"><img src="assets/logo.svg" alt="21pages" width="132" height="33"></a><span id="cliente"></span></div>
+  <div class="prog w" id="prog" aria-hidden="true"></div>
+</header>
+<main class="w" id="app"></main>
+<nav class="nav" id="nav"><div class="w">
+  <button class="btn vaz" id="volta" type="button">Voltar</button>
+  <span class="meio"><span id="conta"></span><small id="salvamento" role="status"></small></span>
+  <button class="btn" id="vai" type="button">Começar</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/envio.js"></script>
+<script>
+/* CONFIGURAÇÃO */
+const CONFIG = {
+  ACCESS_KEY: "34b2f1b1-4beb-4bb3-ba97-ab1b68eab9fd", // Web3Forms: reserva, se o Drive não responder
+  WHATSAPP: "5512981060421"
+};
+const MAX_IMG = 12;
+
+/* CLIENTE VIA URL: ?cliente=nome_da_marca */
+const bruto = (new URLSearchParams(location.search).get("cliente") || "").trim();
+const CLIENTE = bruto.replace(/[_+]/g," ").split(/\s+/).filter(Boolean).map(p => p[0].toUpperCase()+p.slice(1)).join(" ");
+
+/* ÍCONES */
+const S = (inner, extra="") => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${inner}</svg>`;
+const dots = (a,b,c) => `<circle cx="22" cy="26" r="12" fill="${a}" stroke="none"/><circle cx="42" cy="26" r="12" fill="${b}" stroke="none"/><circle cx="32" cy="42" r="12" fill="${c}" stroke="none"/>`;
+const ICONS = {
+  curvo: S(`<circle cx="32" cy="32" r="20"/>`),
+  geometrico: S(`<path d="M32 11 L54 51 L10 51 Z"/>`),
+  fino: S(`<circle cx="32" cy="32" r="20" stroke-width="1"/>`),
+  robusto: S(`<circle cx="32" cy="32" r="18" stroke-width="7"/>`),
+  minimalista: S(`<circle cx="32" cy="32" r="5" fill="currentColor" stroke="none"/>`),
+  detalhado: S(`<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="8"/><path d="M32 6v52M6 32h52M14 14l36 36M50 14L14 50" stroke-width="1"/>`),
+  fria: S(dots("#5B7C99","#7FA6A3","#A9C1D9")),
+  quente: S(dots("#C8643B","#E0A458","#B5473A")),
+  suave: S(dots("#E8D5C4","#D6E2D9","#DCD3E8")),
+  vibrante: S(dots("#FF5A36","#1E6BFF","#FFC400")),
+  acolhedora: S(`<path d="M32 50S12 38 12 25a10 10 0 0 1 20 -3a10 10 0 0 1 20 3c0 13-20 25-20 25z"/>`),
+  corporativa: S(`<rect x="18" y="10" width="28" height="44"/><path d="M25 18h4M35 18h4M25 26h4M35 26h4M25 34h4M35 34h4M29 54v-9h6v9"/>`),
+  delicada: S(`<path d="M8 34c8-10 16-10 24 0s16 10 24 0" stroke-width="1.2"/>`),
+  firme: S(`<rect x="12" y="22" width="40" height="20" rx="2" fill="currentColor" stroke="none"/>`),
+  discreta: S(`<circle cx="32" cy="32" r="6" stroke-width="1.5"/>`),
+  marcante: S(`<circle cx="32" cy="32" r="22" fill="currentColor" stroke="none"/>`),
+  assimetrico: S(`<circle cx="22" cy="40" r="12"/><rect x="34" y="12" width="16" height="16"/>`),
+  simetrico: S(`<path d="M32 8v48" stroke-width="1" stroke-dasharray="2 3"/><circle cx="20" cy="32" r="9"/><circle cx="44" cy="32" r="9"/>`),
+  mono: S(dots("#2F4A5C","#5F7C8F","#A7BAC7")),
+  multi: S(dots("#E4572E","#29A36A","#3B6FE0")),
+  feminina: S(`<ellipse cx="32" cy="20" rx="7" ry="11"/><ellipse cx="32" cy="44" rx="7" ry="11"/><ellipse cx="20" cy="32" rx="11" ry="7"/><ellipse cx="44" cy="32" rx="11" ry="7"/><circle cx="32" cy="32" r="3" fill="currentColor" stroke="none"/>`),
+  neutra: S(`<rect x="14" y="14" width="36" height="36"/><circle cx="32" cy="32" r="10"/>`),
+  tradicional: S(`<path d="M12 18L32 10l20 8z"/><path d="M14 18h36M14 52h36M20 22v26M32 22v26M44 22v26"/>`),
+  inovadora: S(`<path d="M32 8l5 17 17 7-17 7-5 17-5-17-17-7 17-7z"/>`),
+  calma: S(`<path d="M12 24h40M16 32h32M20 40h24"/>`),
+  dinamica: S(`<path d="M36 8L18 36h14l-4 20 18-28H32z"/>`),
+  luxo: S(`<path d="M20 14h24l10 12-22 26L10 26z" stroke-width="1.2"/><path d="M10 26h44M26 14l6 12 6-12M32 26v26" stroke-width="1"/>`),
+  acessivel: S(`<circle cx="32" cy="32" r="20"/><path d="M23 36c4 6 14 6 18 0"/><circle cx="25" cy="27" r="1.8" fill="currentColor" stroke="none"/><circle cx="39" cy="27" r="1.8" fill="currentColor" stroke="none"/>`),
+  foto: S(`<rect x="8" y="18" width="48" height="32" rx="5"/><path d="M22 18l4-6h12l4 6"/><circle cx="32" cy="34" r="9"/>`),
+  ilustracao: S(`<path d="M44 10l10 10L24 50l-13 3 3-13z"/><path d="M38 16l10 10"/>`),
+  sol: S(`<circle cx="32" cy="32" r="10"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/>`),
+  estudio: S(`<path d="M20 12h24l-6 14H26z"/><path d="M26 26L14 54h36L38 26" stroke-width="1" stroke-dasharray="2 3"/><path d="M32 6v6"/>`),
+  texturas: S(`<rect x="10" y="10" width="44" height="44" rx="4"/><path d="M10 20h44M10 30h44M10 40h44M20 10v44M30 10v44M40 10v44" stroke-width=".8"/>`),
+  lisas: S(`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE7DF"/><stop offset="1" stop-color="#C9BFB2"/></linearGradient></defs><rect x="10" y="10" width="44" height="44" rx="4" fill="url(#gl)" stroke="none"/>`)
+};
+
+/* CONTEÚDO */
+const F = {
+  serifa:"'Cormorant Garamond',Georgia,serif", livro:"Lora,Georgia,serif", geo:"Jost,'Century Gothic',sans-serif",
+  redonda:"Nunito,sans-serif", tech:"'Space Grotesk',sans-serif", pesada:"'Archivo Black',Impact,sans-serif", mao:"Caveat,cursive"
+};
+const ESTILOS = [
+  {id:"classico", n:"Clássico e elegante", d:"Tradição, serifas, simetria", f:F.serifa, k:.56, c:["#1F2A44","#F3EEE3","#B79A62"],
+   m:'<g fill="none" stroke="#1F2A44" stroke-width="1.5"><rect x="22" y="14" width="56" height="72"/><rect x="28" y="20" width="44" height="60"/><path d="M50 32v36M40 32h20M40 68h20"/></g>'},
+  {id:"minimalista", n:"Minimalista", d:"Poucos elementos, muito respiro", f:F.geo, k:.58, c:["#FFFFFF","#E4E4E1","#17181C"], t:"#17181C",
+   m:'<circle cx="50" cy="50" r="7" fill="#17181C"/>'},
+  {id:"natural", n:"Natural e orgânico", d:"Folhas, curvas, tons de terra", f:F.livro, k:.62, c:["#5B6B4E","#E5DBC5","#A9694A"],
+   m:'<path d="M50 90V22M50 74c-20 0-26-14-26-24 16 0 26 8 26 24zM50 58c0-16 10-24 26-24 0 14-8 24-26 24z" fill="#5B6B4E" stroke="#5B6B4E" stroke-width="2"/>'},
+  {id:"tecnologico", n:"Moderno e tecnológico", d:"Precisão, grades, contraste", f:F.tech, k:.62, c:["#0E1533","#3D6BFF","#7FE3E0"], t:"#EAF0FF",
+   m:'<g stroke="#fff" stroke-width="1.5" fill="none"><path d="M0 25h100M0 50h100M0 75h100M25 0v100M50 0v100M75 0v100" opacity=".4"/></g><rect x="25" y="50" width="25" height="25" fill="#fff"/><rect x="50" y="25" width="25" height="25" fill="#7FE3E0"/>'},
+  {id:"acolhedor", n:"Acolhedor e leve", d:"Formas redondas, tons suaves", f:F.redonda, k:.62, c:["#FBE6DA","#F2A48A","#7A4B57"], t:"#7A4B57",
+   m:'<circle cx="38" cy="54" r="24" fill="#FBE6DA"/><circle cx="66" cy="44" r="16" fill="#7A4B57" opacity=".85"/>'},
+  {id:"ousado", n:"Ousado e vibrante", d:"Cor forte, letras pesadas", f:F.pesada, k:.74, c:["#FF4B2B","#FFD23F","#2B1A6B"],
+   m:'<path d="M0 100L50 0l50 100z" fill="#2B1A6B"/><circle cx="50" cy="68" r="15" fill="#FF4B2B"/>'},
+  {id:"luxo", n:"Luxo discreto", d:"Linhas finas, tons sóbrios", f:F.serifa, k:.86, ls:".16em", up:1, c:["#26211E","#D3C7B8","#8C7A66"], t:"#E9DFD2",
+   m:'<g fill="none" stroke="#26211E" stroke-width="1"><path d="M20 90V50a30 30 0 0 1 60 0v40M32 90V50a18 18 0 0 1 36 0v40"/></g>'},
+  {id:"artesanal", n:"Feito à mão", d:"Traço solto, textura, afeto", f:F.mao, k:.46, b:"42px", c:["#F1E2C6","#C7683C","#3F5B57"], t:"#3F5B57",
+   m:'<path d="M12 60c10-30 20-34 24-14s10 26 18 4 14-26 18-6 8 20 16 6M16 80c20-5 46-4 68-1" fill="none" stroke="#F1E2C6" stroke-width="5" stroke-linecap="round"/>'}
+];
+const PALETAS = [
+  ["Azul confiança",["#12305B","#3E78B2","#A9C8E4","#F2F6FA"]],
+  ["Verde sálvia",["#4F6353","#8FA38C","#D5DDCF","#F7F5EF"]],
+  ["Terra e argila",["#8A4B32","#C98B66","#E9D3BE","#FAF4EC"]],
+  ["Vinho e rosé",["#5B1F33","#A85C6B","#E6BFC0","#FBF3F1"]],
+  ["Preto e dourado",["#16140F","#A98A4B","#DCC99B","#F6F2E8"]],
+  ["Lavanda serena",["#4B4272","#8E83BD","#D3CCEA","#F8F6FC"]],
+  ["Mar profundo",["#0C3B44","#1F7F86","#93CDC9","#F0F8F7"]],
+  ["Pôr do sol",["#D9482B","#F58A4B","#FFD08A","#FFF7EC"]],
+  ["Cinza e grafite",["#22252B","#6D737E","#C6CAD1","#F5F6F7"]],
+  ["Azul elétrico",["#1B2BE0","#5F7BFF","#BFF04A","#F4F5FF"]],
+  ["Rosa vibrante",["#D81E6A","#FF7BAC","#FFC93C","#FFF4F8"]],
+  ["Verde floresta",["#14392B","#2F7D55","#C9A95B","#F4F3EA"]]
+];
+const FAMILIAS = [["Vermelho","#D32F2F"],["Laranja","#F57C00"],["Amarelo","#FBC02D"],["Verde","#388E3C"],["Azul","#1E63D0"],["Roxo","#7B3FA0"],["Rosa","#EC6A9C"],["Marrom","#795548"],["Bege","#DCC9A8"],["Dourado","#B8923A"],["Cinza","#8A8F98"],["Preto","#111111"]];
+const LETRAS = [
+  ["Serifada elegante","Clássica, refinada",F.serifa,.56],["Serifada de livro","Séria, próxima",F.livro,.62],
+  ["Geométrica","Limpa, atual",F.geo,.58],["Arredondada","Amigável, leve",F.redonda,.62],
+  ["Tecnológica","Precisa, moderna",F.tech,.62],["Pesada","Forte, direta",F.pesada,.74],["Manuscrita","Pessoal, afetiva",F.mao,.46,"44px"]
+];
+const LOGOS = [
+  ["Só o nome","As letras são o logo"],["Iniciais","Um monograma curto"],["Símbolo com nome","Desenho ao lado do nome"],
+  ["Emblema","Nome dentro de um selo"],["Símbolo figurativo","Desenho que se reconhece"],["Símbolo abstrato","Forma própria, sem objeto"]
+];
+const ESCALAS = {
+  tradicional_inovadora:["Tradicional","Inovadora","tradicional","inovadora"],
+  acolhedora_corporativa:["Acolhedora","Corporativa","acolhedora","corporativa"],
+  delicada_firme:["Delicada","Firme","delicada","firme"],
+  discreta_marcante:["Discreta","Marcante","discreta","marcante"],
+  calma_dinamica:["Calma","Dinâmica","calma","dinamica"],
+  luxo_acessivel:["Sofisticada","Acessível","luxo","acessivel"],
+  feminina_neutra:["Feminina","Neutra","feminina","neutra"],
+  foto_ilustra:["Fotos reais","Ilustrações","foto","ilustracao"],
+  luz:["Luz natural","Luz de estúdio","sol","estudio"],
+  textura:["Com texturas","Superfícies lisas","texturas","lisas"],
+  fria_quente:["Cores frias","Cores quentes","fria","quente"],
+  suave_vibrante:["Tons suaves","Tons vibrantes","suave","vibrante"],
+  mono_multi:["Uma cor só","Várias cores","mono","multi"],
+  curvo_geometrico:["Curvo","Geométrico","curvo","geometrico"],
+  traco:["Traço fino","Traço grosso","fino","robusto"],
+  minimal_detalhado:["Simples","Detalhado","minimalista","detalhado"],
+  simetria:["Assimétrico","Simétrico","assimetrico","simetrico"]
+};
+const ADJ = ["Confiável","Elegante","Acolhedora","Moderna","Séria","Alegre","Criativa","Precisa","Calma","Forte","Exclusiva","Humana","Jovem","Experiente","Natural","Inovadora"];
+const NUNCA = ["Fria","Genérica","Infantil","Cara demais","Barata","Antiquada","Agressiva","Exagerada"];
+const USOS = ["Site","Instagram","WhatsApp","Cartão de visita","Fachada","Uniforme","Papelaria","Embalagem","Veículo"];
+const TAGS = ["Cores","Letras","Formas","Clima"];
+
+/* ESTADO E RASCUNHO */
+const CHAVE = "briefing_marca_21pages_" + (bruto || "geral");
+let E = {passo:0, t:{marca:CLIENTE}, l:{}, est:{}, esc:{}, cores:[], imgs:[]};
+try{ const g = JSON.parse(localStorage.getItem(CHAVE)); if(g && g.t) E = Object.assign(E, g); }catch(e){}
+E.imgs.forEach(m => m.id = m.id || "a_"+Envio.novoId());
+const estado = () => JSON.stringify({...E, imgs:E.imgs.map(({d,...m}) => m)});
+function salva(){ try{ localStorage.setItem(CHAVE, estado()); }catch(e){} envio.mexeu(); }
+/* As imagens ficam no IndexedDB, que tem espaço para elas */
+async function trazImgs(){
+  for(const m of E.imgs) if(!m.d) m.d = await Envio.pegar(m.id) || "";
+  E.imgs = E.imgs.filter(m => m.d || m.enviado); pintaImgs(); pintaCores();
+}
+const envio = Envio.criar({
+  form:"identidade", chave:CHAVE,
+  avisar: s => $("#salvamento").textContent = {salvando:"Salvando", salvo:"Tudo salvo", espera:"Salvo no aparelho"}[s],
+  montar: () => !T("nome") || !T("marca") ? null : {
+    nome:T("marca"), contato:T("fone"), etapa:E.passo===N?"Revisão":`${E.passo} de ${N}`, estado:estado(),
+    respostas: grupos().filter(g=>g[1].length).map(([etapa,l])=>({etapa, itens:l.map(([pergunta,resposta])=>({pergunta,resposta}))})),
+    arquivos: (() => { const nomes = arquivos(); return imgsEnvio().map((m,i) => ({id:m.id, campo:m.tipo==="logo"?"logo":"referencia", enviado:()=>m.enviado, marcar:()=>{ m.enviado=true; salva(); }, conteudo:async()=>m.d?{nome:nomes[i].nome,tipo:nomes[i].tipo,dados:nomes[i].b64}:null})); })()
+  }
+});
+
+/* AUXILIARES */
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tt; function toast(m){ const el=$("#toast"); el.textContent=m; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),3200); }
+const T = k => (E.t[k]||"").trim(), L = k => E.l[k]||[];
+function marcaTxt(){
+  const m = T("marca") || "Sua marca", c = L("caixa")[0];
+  return c==="minúsculas" ? m.toLowerCase() : c==="MAIÚSCULAS" ? m.toUpperCase() : m;
+}
+function iniciais(){
+  const p = (T("marca")||"Sua marca").split(/\s+/).filter(x => !/^(d[aeo]s?|e|dra?\.?)$/i.test(x));
+  const a = p.length ? p : ["S","M"];
+  return (a.length>1 ? a[0][0]+a[a.length-1][0] : a[0].slice(0,2)).toUpperCase();
+}
+
+/* Quebra o nome em até 3 linhas equilibradas */
+function linhas(t){
+  const p=t.split(/\s+/).filter(Boolean), alvo=Math.min(p.length, t.length<=10?1:t.length<=22?2:3); let m=null;
+  (function vai(i,k,l){ if(k===1){ const f=[...l,p.slice(i).join(" ")], c=Math.max(...f.map(y=>y.length)); if(!m||c<m.c) m={c,f}; return; } for(let j=i+1;j<=p.length-k+1;j++) vai(j,k-1,[...l,p.slice(i,j).join(" ")]); })(0,Math.max(alvo,1),[]);
+  return m.f;
+}
+
+/* COMPONENTES */
+const campo = (k,r,o={}) => `<div class="campo"><label for="t_${k}">${r}${o.op?' <small>(opcional)</small>':''}</label>${o.area
+  ? `<textarea id="t_${k}" data-t="${k}" maxlength="1500" placeholder="${o.p||''}"></textarea>`
+  : `<input id="t_${k}" data-t="${k}" maxlength="140" placeholder="${o.p||''}" ${o.a||''}>`}</div>`;
+const chips = (k,ops,max) => `<div class="chips" data-l="${k}" data-max="${max}">${ops.map(o => { const [n,c]=Array.isArray(o)?o:[o];
+  return `<button type="button" class="chip" data-o="${n}" aria-pressed="false">${c?`<i style="background:${c}"></i>`:''}${n}</button>`; }).join("")}</div>`;
+const bloco = (t,a,c) => `<fieldset class="bloco"><legend>${t}</legend>${a?`<p class="ajuda">${a}</p>`:''}${c}</fieldset>`;
+const escala = id => { const [a,b,i,j] = ESCALAS[id]; return `<fieldset class="esc" data-e="${id}"><legend class="vh">${a} ou ${b}</legend>
+  <div class="polos"><span class="polo">${ICONS[i]}${a}</span><span class="polo">${ICONS[j]}${b}</span></div>
+  <div class="pts">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="e_${id}" value="${v}" aria-label="${rot(id,v)}"></label>`).join("")}</div></fieldset>`; };
+function rot(id,v){ const [a,b]=ESCALAS[id]; return ["Totalmente: "+a,"Mais para: "+a,"Meio termo","Mais para: "+b,"Totalmente: "+b][v-1]; }
+const vivo = (f,k,x={}) => `<span class="vivo" data-k="${k}" ${x.up?'data-up="1"':''} style="font-family:${esc(f).replace(/&quot;/g,"'")};--k:${k};${x.b?`--b:${x.b};`:''}${x.ls?`letter-spacing:${x.ls};`:''}${x.t?`color:${x.t}`:''}"></span>`;
+const zona = (tipo,t,s,cl="") => `<label class="solta ${cl}" data-zona="${tipo}"><b>${t}</b><span>${s}</span><input class="vh" type="file" accept="image/*" ${tipo==="ref"?"multiple":""} data-arq="${tipo}"></label>`;
+const simb = {
+  "Símbolo com nome":'<path d="M8 40V20a12 12 0 0 1 24 0v20M20 40V22"/>',
+  "Símbolo figurativo":'<path d="M12 60C12 30 30 14 60 12c0 30-18 48-48 48zM12 60l30-30"/>',
+  "Símbolo abstrato":'<path d="M36 8a28 28 0 1 0 28 28H36z" fill="currentColor" stroke="none"/><path d="M44 8a20 20 0 0 1 20 20H44z" fill="currentColor" stroke="none"/>'
+};
+function palcoLogo(n){
+  if(n==="Só o nome") return vivo(F.serifa,.56,{b:"30px"});
+  if(n==="Iniciais") return `<span data-ini style="font:500 52px/1 ${F.serifa}"></span>`;
+  if(n==="Emblema") return `<svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><defs><path id="arco" d="M50 84a34 34 0 0 1 0 -68a34 34 0 0 1 0 68"/></defs><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="48" stroke-width="1.5"/><circle cx="50" cy="50" r="28"/></g><text data-emb fill="currentColor" style="font-family:${F.geo}"><textPath href="#arco" startOffset="50%" text-anchor="middle"></textPath></text><text data-ini x="50" y="59" text-anchor="middle" fill="currentColor" style="font:500 27px ${F.serifa}"></text></svg>`;
+  if(n==="Símbolo com nome") return `<span class="lado"><svg viewBox="0 0 40 44" width="28" height="31" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">${simb[n]}</svg>${vivo(F.geo,.82,{b:"22px"})}</span>`;
+  return `<svg viewBox="0 0 72 72" width="66" height="66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">${simb[n]}</svg>`;
+}
+const cartas = (k,max,arr) => `<div class="cartas" data-l="${k}" data-max="${max}">${arr.map(([n,s,v])=>`<button type="button" class="carta" data-o="${n}" aria-pressed="false">${v}<b>${n}</b>${s?`<small>${s}</small>`:''}</button>`).join("")}</div>`;
+
+/* ETAPAS */
+const ETAPAS = [
+ {n:"Sua marca", h:`<h2>Primeiro, a sua marca.</h2>
+  <div class="dupla">${campo("nome","Seu nome",{a:'autocomplete="name"'})}${campo("fone","Seu WhatsApp",{op:1,a:'type="tel" autocomplete="tel" inputmode="tel"'})}
+  ${campo("marca","Nome da marca",{p:"Como deve aparecer no logo"})}${campo("area","O que você faz",{p:"Ex.: advocacia de família"})}</div>
+  ${campo("frase","Frase que acompanha o nome",{op:1,p:"Ex.: Arquitetura e interiores"})}
+  ${campo("publico","Quem você quer atrair",{op:1,area:1,p:"Ex.: mulheres de 30 a 50 anos que buscam atendimento particular"})}
+  ${bloco("Você já tem um logo?","",chips("situacao",["Não, começo do zero","Tenho e quero mudar tudo","Tenho e quero modernizar","Tenho e quero manter"],1)
+   +`<div id="logoAtual" hidden>${zona("logo","Adicionar logo atual","Foto ou arquivo, como você tiver","menor")}<div class="mural" id="muralLogo"></div>${campo("logoTxt","O que manter ou mudar nele?",{op:1,area:1})}</div>`)}`},
+ {n:"Personalidade", h:`<h2>Se a marca fosse uma pessoa.</h2><p class="ajuda">Pense na primeira impressão de quem chega.</p>
+  ${bloco("Como ela deve parecer?","Escolha até 4.",chips("adj",ADJ,4))}
+  ${bloco("Para qual lado ela pende?","Toque no ponto mais próximo. Pule o que não importa.",["tradicional_inovadora","acolhedora_corporativa","delicada_firme","discreta_marcante","calma_dinamica","luxo_acessivel","feminina_neutra"].map(escala).join(""))}
+  ${bloco("O que ela nunca pode parecer?","Escolha quantas quiser.",chips("nunca",NUNCA,99)+campo("nuncaTxt","Algo mais a evitar",{op:1}))}`},
+ {n:"Estilo", h:`<h2>Qual clima combina?</h2><p class="ajuda">Vote no que sentir. Dizer o que não combina ajuda tanto quanto.</p>
+  <div class="estilos">${ESTILOS.map(s=>`<div class="estilo" data-s="${s.id}"><div class="quadro" aria-hidden="true"><div class="nm" style="background:${s.c[0]};color:${s.t||s.c[1]}">${vivo(s.f,s.k,s)}</div><div style="background:${s.c[1]}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${s.m}</svg></div><div style="background:${s.c[2]}"></div></div>
+   <h3>${s.n}</h3><p>${s.d}</p><div class="voto"><button type="button" data-v="1" aria-pressed="false" aria-label="Gosto de ${s.n}">Gosto</button><button type="button" data-v="-1" aria-pressed="false" aria-label="${s.n} não combina">Não combina</button></div></div>`).join("")}</div>
+  ${bloco("E as imagens da marca?","Fotos e fundos do site e das redes.",["foto_ilustra","luz","textura"].map(escala).join(""))}`},
+ {n:"Moodboard", h:`<h2>Monte seu moodboard.</h2><p class="ajuda">Junte o que você acha bonito. Vale logo, ambiente, roupa, embalagem, paisagem.</p>
+  <aside class="pin"><h3>Sem ideia? Procure no Pinterest.</h3><p>Abra uma busca pronta. Salve as imagens de que gostar. Depois volte e adicione aqui.</p><div class="chips" id="buscas"></div><a class="lk" href="https://br.pinterest.com/" target="_blank" rel="noopener">Abrir o Pinterest</a></aside>
+  <div class="abas" role="tablist" aria-label="Tipo de referência">${[["img","Imagens"],["cor","Cores"],["link","Links"]].map(([i,n],x)=>`<button type="button" role="tab" id="aba_${i}" aria-controls="p_${i}" aria-selected="${!x}" tabindex="${x?-1:0}">${n}</button>`).join("")}</div>
+  <div class="painel" role="tabpanel" id="p_img" aria-labelledby="aba_img">${zona("ref","Adicionar imagens",matchMedia('(pointer:coarse)').matches?`Fotos ou prints. Até ${MAX_IMG}.`:`Até ${MAX_IMG}. Você também pode colar ou arrastar.`)}<p class="erro" id="erroImg" role="alert"></p><div class="mural" id="mural"></div></div>
+  <div class="painel" role="tabpanel" id="p_cor" aria-labelledby="aba_cor" hidden><h3>Cores de que você gosta</h3><p class="ajuda">Escolha no seletor ou digite o código. Até 8.</p>
+   <div class="addcor"><input type="color" id="corSel" value="#2457ff" aria-label="Escolher cor"><input type="text" id="corHex" value="#2457FF" maxlength="7" aria-label="Código da cor" autocapitalize="characters" spellcheck="false"><button class="btn" type="button" id="corAdd">Adicionar</button></div>
+   <div class="minhas" id="minhas"></div></div>
+  <div class="painel" role="tabpanel" id="p_link" aria-labelledby="aba_link" hidden>${campo("links","Links que inspiram você",{area:1,p:"Sites, perfis do Instagram ou uma pasta pública do Pinterest. Um por linha."})}</div>
+  ${campo("refTxt","O que essas referências têm em comum?",{op:1,area:1,p:"Ex.: gosto do espaço vazio e das cores apagadas"})}`},
+ {n:"Cores", h:`<h2>Agora, as cores.</h2>
+  ${bloco("Quais paletas chamam você?","Escolha até 3.",cartas("paletas",3,PALETAS.map(([n,c])=>[n,"",`<span class="pal">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>`])))}
+  ${bloco("Que sensação as cores passam?","",["fria_quente","suave_vibrante","mono_multi"].map(escala).join(""))}
+  ${bloco("Fundo principal","",chips("fundo",["Claro","Escuro","Tanto faz"],1))}
+  ${bloco("Alguma cor para evitar?","Escolha quantas quiser.",chips("evitar",FAMILIAS,99))}
+  ${campo("coresTxt","Alguma cor é obrigatória ou tem significado?",{op:1,area:1,p:"Ex.: manter o verde da fachada"})}`},
+ {n:"Logo", h:`<h2>Por fim, o logo.</h2><p class="ajuda">Os exemplos usam o seu nome. São só para comparar caminhos.</p>
+  ${bloco("Que tipo de logo você imagina?","Escolha até 2.",cartas("logo",2,LOGOS.map(([n,s])=>[n,s,`<span class="palco" aria-hidden="true">${palcoLogo(n)}</span>`])))}
+  ${bloco("Qual letra combina com o nome?","Escolha até 2.",cartas("letras",2,LETRAS.map(([n,s,f,k,b])=>[n,s,`<span class="palco" aria-hidden="true">${vivo(f,k,{b})}</span>`])))}
+  ${bloco("Como o nome é escrito?","",chips("caixa",["Como digitei","minúsculas","MAIÚSCULAS"],1))}
+  ${bloco("Como é o desenho?","",["curvo_geometrico","traco","minimal_detalhado","simetria"].map(escala).join(""))}
+  ${campo("simbolo","Algum símbolo faz sentido para você?",{op:1,area:1,p:"Ex.: uma ponte, porque conecto famílias"})}
+  ${campo("semLogo","O que não quer ver no logo?",{op:1,area:1,p:"Ex.: balança, martelo, coração"})}
+  ${bloco("Onde a marca vai aparecer?","Escolha quantos quiser.",chips("usos",USOS,99))}`},
+ {n:"Revisão", h:`<h2>Confira e envie.</h2>${campo("obs","Quer contar mais alguma coisa?",{op:1,area:1})}
+  <input type="checkbox" id="pote" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="rev" id="rev"></div><p class="erro" id="erroEnvio" role="alert"></p><button class="btn vaz" type="button" id="zapErro" hidden>Enviar pelo WhatsApp</button>`}
+];
+const N = ETAPAS.length;
+$("#cliente").textContent = CLIENTE;
+$("#prog").innerHTML = ETAPAS.map(()=>"<i></i>").join("");
+$("#app").innerHTML = `<section class="etapa abre"><h1>${CLIENTE?esc(CLIENTE)+", vamos":"Vamos"} dar um rosto à sua&nbsp;<em>marca.</em></h1><p>Suas respostas guiam o logo, as cores e todo o visual. Não existe resposta certa.</p>
+ <ul><li><b>Vá pelo gosto.</b> Quase tudo é só tocar.</li><li><b>Pule à vontade.</b> Só nome, marca e área são obrigatórios.</li><li><b>Pare quando quiser.</b> Suas respostas são salvas automaticamente.</li><li><b>Separe referências.</b> Imagens, cores e links de que você gosta.</li></ul></section>`
+ + ETAPAS.map((e,i)=>`<section class="etapa" data-p="${i+1}" aria-label="${e.n}">${e.h}<p class="erro" data-erro role="alert"></p>${Envio.ligado&&i?`<button type="button" class="levar" data-levar>Copiar link para continuar depois</button>`:""}</section>`).join("")
+ + `<section class="etapa fim"><h2 tabindex="-1">Recebemos seu&nbsp;briefing.</h2><p>Obrigado. Suas respostas já chegaram à 21pages.</p>
+ <div class="falta" id="falta" hidden><h3>Falta enviar suas imagens.</h3><p id="faltaTxt"></p><button class="btn" type="button" id="mandaImg">Enviar imagens</button></div>
+ <ol><li>Lemos tudo com atenção.</li><li>Criamos a primeira direção visual.</li><li>Você vê a proposta e comenta.</li></ol></section>`;
+const SEC = $$(".etapa");
+
+/* PINTAR A TELA */
+function pinta(){
+  $$("[data-l]").forEach(g => $$("[data-o]",g).forEach(b => b.setAttribute("aria-pressed", L(g.dataset.l).includes(b.dataset.o))));
+  $$(".estilo").forEach(c => { const v=E.est[c.dataset.s]||0; c.classList.toggle("nao",v===-1); $$("[data-v]",c).forEach(b=>b.setAttribute("aria-pressed", +b.dataset.v===v)); });
+  $$("[data-e]").forEach(f => { const v=E.esc[f.dataset.e]; $$("input",f).forEach(i=>i.checked = +i.value===v); const p=$$(".polo",f); p[0].style.opacity = v>3?.45:1; p[1].style.opacity = v&&v<3?.45:1; });
+  const s = L("situacao")[0]; $("#logoAtual").hidden = !s || s.startsWith("Não");
+  const m = marcaTxt();
+  $$(".vivo").forEach(x => { const t = x.dataset.up ? m.toUpperCase() : m; const li=linhas(t); x.textContent = li.join("\n"); x.style.setProperty("--n", Math.max(...li.map(y=>y.length),5) * (t===t.toUpperCase() && !x.dataset.up ? 1.25 : 1)); });
+  $$("[data-ini]").forEach(x => x.textContent = iniciais());
+  const em = $("[data-emb]"), mu = m.toUpperCase(); $("textPath",em).textContent = mu; em.style.fontSize = Math.min(11, 190/(mu.length*.78))+"px";
+}
+function pintaBuscas(){
+  const area = T("area") || "marca pessoal", gosto = ESTILOS.filter(s=>E.est[s.id]===1).map(s=>s.n.toLowerCase()), g = gosto[0] || "elegante";
+  const q = [`logo ${area}`, `identidade visual ${g}`, `paleta de cores ${gosto[1]||g}`, `cartão de visita ${area}`, `moodboard ${g}`];
+  $("#buscas").innerHTML = q.map(x=>`<a class="chip" target="_blank" rel="noopener" href="https://br.pinterest.com/search/pins/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join("");
+}
+function pintaImgs(){
+  const card = (m,i) => `<div class="ref" data-i="${i}">${m.d?`<img src="${m.d}" alt="${m.tipo==="logo"?"Logo atual":"Referência"}">`:`<p class="semimg">Imagem já recebida</p>`}<button type="button" class="x" aria-label="Remover imagem">×</button>${m.tipo==="logo"?"":`<div><p>Do que você gosta aqui?</p><div class="mini">${TAGS.map(t=>`<button type="button" class="chip" data-tag="${t}" aria-pressed="${m.tags.includes(t)}">${t}</button>`).join("")}</div><p style="margin-top:10px">Toque na cor para guardar</p><div class="gotas">${m.cores.map(c=>`<button type="button" data-cor="${c}" style="background:${c}" aria-label="Guardar cor ${c}" aria-pressed="${E.cores.includes(c)}"></button>`).join("")}</div></div>`}</div>`;
+  const por = t => E.imgs.map((m,i)=>m.tipo===t?card(m,i):"").join("");
+  $("#mural").innerHTML = por("ref"); $("#muralLogo").innerHTML = por("logo");
+}
+function pintaCores(){
+  $("#minhas").innerHTML = E.cores.map(c=>`<div class="cor"><i style="background:${c}"></i><span>${c}</span><button type="button" data-tira="${c}" aria-label="Remover ${c}">Remover</button></div>`).join("");
+  $("#aba_cor").textContent = "Cores" + (E.cores.length?` (${E.cores.length})`:"");
+  const n = E.imgs.filter(m=>m.tipo==="ref").length; $("#aba_img").textContent = "Imagens" + (n?` (${n})`:"");
+}
+function guardaCor(c){
+  c = c.toUpperCase();
+  if(E.cores.includes(c)) E.cores = E.cores.filter(x=>x!==c);
+  else if(E.cores.length>=8) return toast("Você já guardou 8 cores. Remova uma antes.");
+  else { E.cores.push(c); toast("Cor guardada na aba Cores."); }
+  salva(); pintaCores(); $$("[data-cor]").forEach(b=>b.setAttribute("aria-pressed",E.cores.includes(b.dataset.cor)));
+}
+
+/* IMAGENS */
+function coresDe(cv){
+  const c = document.createElement("canvas"); c.width=c.height=48; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,48,48); x.drawImage(cv,0,0,48,48);
+  const d = x.getImageData(0,0,48,48).data, b = {};
+  for(let i=0;i<d.length;i+=4){ const k=(d[i]>>4)+","+(d[i+1]>>4)+","+(d[i+2]>>4); const o=b[k]||(b[k]=[0,0,0,0]); o[0]+=d[i];o[1]+=d[i+1];o[2]+=d[i+2];o[3]++; }
+  const l = Object.values(b).map(o=>{ const r=o[0]/o[3],g=o[1]/o[3],z=o[2]/o[3]; return {c:[r,g,z], p:o[3]*(1+(Math.max(r,g,z)-Math.min(r,g,z))/90)}; }).sort((a,z)=>z.p-a.p), out=[];
+  for(const o of l){ if(out.every(q=>Math.hypot(q[0]-o.c[0],q[1]-o.c[1],q[2]-o.c[2])>52)) out.push(o.c); if(out.length===5) break; }
+  return out.map(q=>"#"+q.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("").toUpperCase());
+}
+const abre = src => new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src; });
+async function addArquivos(lista, tipo){
+  const erro = $("#erroImg"); erro.textContent = ""; let falhou = 0;
+  for(const f of lista){
+    if(tipo==="ref" && E.imgs.filter(m=>m.tipo==="ref").length>=MAX_IMG){ erro.textContent=`O limite é de ${MAX_IMG} imagens. Remova uma para trocar.`; break; }
+    const u = URL.createObjectURL(f);
+    try{
+      const im = await abre(u), w0 = im.naturalWidth||800, h0 = im.naturalHeight||800, r = Math.min(1, (tipo==="logo"?900:1100)/Math.max(w0,h0));
+      const cv = document.createElement("canvas"); cv.width=Math.max(1,Math.round(w0*r)); cv.height=Math.max(1,Math.round(h0*r)); const x=cv.getContext("2d");
+      const png = tipo==="logo" && f.type!=="image/jpeg"; if(!png){ x.fillStyle="#fff"; x.fillRect(0,0,cv.width,cv.height); }
+      x.drawImage(im,0,0,cv.width,cv.height);
+      if(tipo==="logo") E.imgs = E.imgs.filter(m=>m.tipo!=="logo");
+      const novo = {id:"a_"+Envio.novoId(), tipo, d:png?cv.toDataURL("image/png"):cv.toDataURL("image/jpeg",.8), tags:[], cores:coresDe(cv)}; E.imgs.push(novo); Envio.guardar(novo.id, novo.d);
+    }catch(e){ falhou++; }
+    URL.revokeObjectURL(u);
+  }
+  if(falhou){ const t = falhou>1?`${falhou} arquivos não abriram.`:"Um arquivo não abriu."; const msg = t+" Use JPG, PNG ou WebP, ou envie um print."; tipo==="logo" ? toast(msg) : erro.textContent = msg; }
+  salva(); pintaImgs(); pintaCores();
+}
+
+/* EVENTOS */
+$$("[data-t]").forEach(el => { el.value = E.t[el.dataset.t]||""; el.addEventListener("input",()=>{ E.t[el.dataset.t]=el.value; el.classList.remove("ruim"); el.removeAttribute("aria-invalid"); $$("[data-erro]").forEach(x=>x.textContent=""); if(el.dataset.t==="marca") pinta(); salva(); }); });
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b) return;
+  const g = b.closest("[data-l]");
+  if(g && b.dataset.o){
+    const k=g.dataset.l, max=+g.dataset.max, o=b.dataset.o; let a=[...L(k)];
+    if(a.includes(o)) a=a.filter(x=>x!==o); else if(max===1) a=[o]; else if(a.length>=max) return toast(`Escolha até ${max}. Desmarque uma para trocar.`); else a.push(o);
+    E.l[k]=a; pinta(); return salva();
+  }
+  if(b.dataset.v){ const s=b.closest(".estilo").dataset.s, v=+b.dataset.v; E.est[s] = E.est[s]===v?0:v; pinta(); return salva(); }
+  if(b.dataset.cor) return guardaCor(b.dataset.cor);
+  if(b.dataset.tira) return (E.cores=E.cores.filter(c=>c!==b.dataset.tira), salva(), pintaCores(), pintaImgs());
+  if(b.dataset.ir) return ir(+b.dataset.ir);
+  if("levar" in b.dataset) return envio.salvar().then(()=>navigator.clipboard.writeText(envio.link())).then(()=>toast("Link copiado. Abra em qualquer aparelho."),()=>prompt("Copie o link",envio.link()));
+  const r = b.closest(".ref");
+  if(r){ const i=+r.dataset.i; if(b.dataset.tag){ const m=E.imgs[i], t=b.dataset.tag; m.tags = m.tags.includes(t)?m.tags.filter(x=>x!==t):[...m.tags,t]; b.setAttribute("aria-pressed",m.tags.includes(t)); } else { Envio.apagar(E.imgs[i].id); E.imgs.splice(i,1); $("#erroImg").textContent=""; pintaImgs(); pintaCores(); } salva(); }
+});
+$$("[data-e] input").forEach(i => {
+  i.addEventListener("change",()=>{ E.esc[i.closest("[data-e]").dataset.e]=+i.value; pinta(); salva(); });
+  let antes; i.addEventListener("pointerdown",()=>antes=i.checked); i.addEventListener("click",()=>{ if(antes){ delete E.esc[i.closest("[data-e]").dataset.e]; pinta(); salva(); } antes=false; });
+});
+$$("[data-arq]").forEach(i => i.addEventListener("change", async ()=>{ const l=[...i.files]; await addArquivos(l,i.dataset.arq); i.value=""; }));
+$$("[data-zona]").forEach(z => {
+  ["dragover","dragenter"].forEach(n=>z.addEventListener(n,e=>{e.preventDefault();z.classList.add("cima");}));
+  ["dragleave","drop"].forEach(n=>z.addEventListener(n,()=>z.classList.remove("cima")));
+  z.addEventListener("drop",e=>{ e.preventDefault(); const l=[...e.dataTransfer.files]; if(l.length) addArquivos(z.dataset.zona==="logo"?l.slice(0,1):l,z.dataset.zona); else toast("Salve a imagem no aparelho e adicione o arquivo."); });
+});
+document.addEventListener("paste", e => { if(E.passo!==4) return; const l=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith("image/")); if(l.length){ e.preventDefault(); aba("img"); addArquivos(l,"ref"); } });
+function aba(id, foco){ ["img","cor","link"].forEach(k=>{ const s=k===id, b=$("#aba_"+k); b.setAttribute("aria-selected",s); b.tabIndex=s?0:-1; $("#p_"+k).hidden=!s; if(s&&foco) b.focus(); }); }
+$$("[role=tab]").forEach((b,i,t)=>{ b.addEventListener("click",()=>aba(b.id.slice(4))); b.addEventListener("keydown",e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d) aba(t[(i+d+3)%3].id.slice(4),1); }); });
+$("#corSel").addEventListener("input",e=>$("#corHex").value=e.target.value.toUpperCase());
+$("#corHex").addEventListener("input",e=>{ const v=hex(e.target.value); if(v) $("#corSel").value=v.toLowerCase(); });
+function hex(v){ v=v.trim().replace(/^#?/,"#").toUpperCase(); return /^#[0-9A-F]{6}$/.test(v)?v:null; }
+$("#corAdd").addEventListener("click",()=>{ const v=hex($("#corHex").value); if(!v) return toast("Use um código como #2457FF."); if(E.cores.includes(v)) return toast("Essa cor já está na lista."); guardaCor(v); });
+
+/* RESPOSTAS PRONTAS PARA LER */
+function grupos(){
+  const ls = k => L(k).join(", "), es = ids => ids.filter(i=>E.esc[i]).map(i=>[`${ESCALAS[i][0]} ou ${ESCALAS[i][1]}`, `${rot(i,E.esc[i])} (${E.esc[i]} de 5)`]);
+  const est = v => ESTILOS.filter(s=>E.est[s.id]===v).map(s=>s.n).join(", ");
+  const refs = E.imgs.filter(m=>m.tipo==="ref"), temLogo = E.imgs.some(m=>m.tipo==="logo"), sit=ls("situacao");
+  const g = [
+   ["Sua marca",[["Nome",T("nome")],["WhatsApp",T("fone")],["Marca",T("marca")],["O que faz",T("area")],["Frase",T("frase")],["Quem quer atrair",T("publico")],["Logo hoje",sit],...(sit&&!sit.startsWith("Não")?[["Sobre o logo atual",T("logoTxt")],["Arquivo do logo atual",temLogo?"Sim":""]]:[])]],
+   ["Personalidade",[["Deve parecer",ls("adj")],...es(["tradicional_inovadora","acolhedora_corporativa","delicada_firme","discreta_marcante","calma_dinamica","luxo_acessivel","feminina_neutra"]),["Nunca pode parecer",[ls("nunca"),T("nuncaTxt")].filter(Boolean).join(", ")]]],
+   ["Estilo",[["Gosta",est(1)],["Não combina",est(-1)],...es(["foto_ilustra","luz","textura"])]],
+   ["Moodboard",[["Cores de que gosta",E.cores.join(", ")],["Referências",refs.map((m,i)=>`Referência ${i+1}. Gosta de: ${m.tags.join(", ")||"não informado"}. Cores da imagem: ${m.cores.join(", ")}`).join("\n")],["Links",T("links")],["Em comum",T("refTxt")]]],
+   ["Cores",[["Paletas",L("paletas").map(n=>`${n} (${PALETAS.find(p=>p[0]===n)[1].join(" ")})`).join("; ")],...es(["fria_quente","suave_vibrante","mono_multi"]),["Fundo principal",ls("fundo")],["Evitar",ls("evitar")],["Cor obrigatória ou com significado",T("coresTxt")]]],
+   ["Logo",[["Tipo",ls("logo")],["Letra",ls("letras")],["Escrita do nome",ls("caixa")],...es(["curvo_geometrico","traco","minimal_detalhado","simetria"]),["Símbolo com sentido",T("simbolo")],["Não quer no logo",T("semLogo")],["Onde vai aparecer",ls("usos")]]],
+   ["Observações",[["Observações",T("obs")]]]
+  ];
+  return g.map(([n,l])=>[n,l.filter(x=>x[1])]);
+}
+const imgsEnvio = () => { const s=L("situacao")[0]; return E.imgs.filter(m=>m.tipo==="ref" || (s && !s.startsWith("Não"))); };
+function pintaRev(){
+  $("#rev").innerHTML = grupos().slice(0,6).map(([n,l],i)=>{
+    let extra=""; if(i===3 || i===0){ const im=imgsEnvio().filter(m=>m.tipo===(i?"ref":"logo")); extra=`<div class="tiras">${im.filter(m=>m.d).map(m=>`<img src="${m.d}" alt=""${m.tipo==="logo"?' class="lg"':""}>`).join("")}${i?E.cores.map(c=>`<i style="background:${c}"></i>`).join(""):""}</div>`; l=l.filter(x=>!/^(Referências|Arquivo)/.test(x[0])); if(!im.length&&!(i&&E.cores.length)) extra=""; }
+    return `<section><header><h3>${n}</h3><button type="button" data-ir="${i+1}" aria-label="Editar ${n}">Editar</button></header>${l.length?`<dl>${l.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:extra?"":'<p class="ajuda">Sem respostas. Tudo bem, seguimos com o resto.</p>'}${extra}</section>`;
+  }).join("");
+}
+const texto = () => grupos().filter(g=>g[1].length).map(([n,l])=>`*${n}*\n`+l.map(([a,b])=>`${a}: ${b}`).join("\n")).join("\n\n");
+
+/* NAVEGAÇÃO */
+function ir(n, inicio){
+  E.passo=n; const escuro = n===0||n>N;
+  document.body.classList.toggle("escuro",escuro);
+  SEC.forEach((s,i)=>s.classList.toggle("on",i===n));
+  $("#prog").hidden = escuro; $$("#prog i").forEach((x,i)=>x.className = i+1<n?"ok":i+1===n?"now":"");
+  $("#nav").hidden = n>N; $("#volta").hidden = n===0; $("#conta").textContent = n&&n<=N?`${n} de ${N}`:"";
+  $("#vai").textContent = n===0?"Começar":n===N?"Enviar briefing":"Próxima"; $("#vai").disabled=false;
+  $$("[data-erro]").forEach(e=>e.textContent="");
+  if(n===4) pintaBuscas(); if(n===N) pintaRev();
+  if(!inicio){ window.scrollTo(0,0); const h=$("h1,h2",SEC[n]); if(h){ h.tabIndex=-1; h.style.outline="none"; h.focus({preventScroll:true}); } if(n<=N) salva(); }
+}
+function valida(){
+  const f = ["nome","marca","area"].filter(k=>!T(k)); if(!f.length) return true;
+  if(E.passo!==1) ir(1);
+  f.forEach(k=>{ const i=$("#t_"+k); i.classList.add("ruim"); i.setAttribute("aria-invalid","true"); });
+  $("[data-erro]",SEC[1]).textContent = "Preencha: "+f.map(k=>({nome:"seu nome",marca:"nome da marca",area:"o que você faz"}[k])).join(", ")+"."; $("#t_"+f[0]).focus(); return false;
+}
+$("#volta").addEventListener("click",()=>ir(Math.max(0,E.passo-1)));
+$("#vai").addEventListener("click",()=>{ if(E.passo===1 && !valida()) return; if(E.passo===N) return envia(); ir(E.passo+1); if(E.passo>1) envio.salvar(); });
+
+/* ENVIO */
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"_").replace(/^_|_$/g,"").toLowerCase() || "marca";
+function arquivos(){ let r=0; return imgsEnvio().map(m=>{ const [cab,b64]=(m.d||"data:image/jpeg;base64,").split(","), tipo=cab.match(/:(.*?);/)[1]; return {nome:`${slug(T("marca"))}_${m.tipo==="logo"?"logo_atual":"referencia_"+(++r)}.${tipo==="image/png"?"png":"jpg"}`, tipo, b64}; }); }
+async function envia(){
+  if(!valida() || $("#pote").checked) return;
+  const b=$("#vai"), er=$("#erroEnvio"); b.disabled=true; b.textContent="Enviando..."; er.textContent=""; $("#zapErro").hidden=true;
+  let ok=false; const assunto=`Briefing de marca: ${T("marca")}`;
+  if(Envio.ligado){
+    try{ await envio.finalizar((n,de)=>b.textContent=`Enviando ${n} de ${de}`); limpaLocal(); return ir(N+1); }catch(e){}
+  }
+  if(!ok){
+    try{
+      const p={access_key:CONFIG.ACCESS_KEY,subject:assunto,from_name:"Briefing 21pages",botcheck:false};
+      grupos().forEach(([n,l])=>l.forEach(([a,v])=>p[`${n}: ${a}`]=v)); p["Imagens a receber pelo WhatsApp"]=String(imgsEnvio().length);
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(p)}); ok=(await r.json()).success===true;
+    }catch(e){}
+  }
+  if(!ok){ b.disabled=false; b.textContent="Enviar briefing"; er.textContent="O envio não foi concluído. Confira a internet e tente de novo, ou envie pelo WhatsApp."; $("#zapErro").hidden=false; er.scrollIntoView({block:"center"}); return; }
+  limpaLocal(); fim();
+}
+function limpaLocal(){ try{ localStorage.removeItem(CHAVE); }catch(e){} E.imgs.forEach(m=>Envio.apagar(m.id)); }
+const zap = t => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
+let FILES=[], compartilha=false;
+function fim(){
+  const a=arquivos().filter(x=>x.b64);
+  if(a.length){
+    FILES=a.map(x=>new File([Uint8Array.from(atob(x.b64),c=>c.charCodeAt(0))],x.nome,{type:x.tipo}));
+    compartilha = matchMedia("(pointer:coarse)").matches && !!navigator.canShare && navigator.canShare({files:FILES});
+    const q=a.length>1?`${a.length} imagens`:"1 imagem";
+    $("#faltaTxt").textContent = compartilha ? `Toque no botão, escolha o WhatsApp e envie ${q} para a 21pages: ${CONFIG.WHATSAPP.replace(/^55(\d\d)(\d{5})(\d{4})$/,"$1 $2 $3")}.` : `O botão baixa um painel com ${q} e abre a conversa da 21pages. Anexe o painel lá.`;
+    $("#falta").hidden=false;
+  }
+  ir(N+1);
+}
+async function painel(){
+  const com=imgsEnvio().filter(m=>m.d), im=await Promise.all(com.map(m=>abre(m.d))), col=3, w=640, gap=24, H=Array(col).fill(gap), pos=im.map(i=>{ const c=H.indexOf(Math.min(...H)), h=Math.round(w*i.naturalHeight/i.naturalWidth), p=[gap+c*(w+gap),H[c],w,h]; H[c]+=h+gap; return p; });
+  const cv=document.createElement("canvas"), faixa=E.cores.length?160:0; cv.width=gap+col*(w+gap); cv.height=Math.max(...H)+faixa; const x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,cv.width,cv.height);
+  const ori=com; im.forEach((i,k)=>{ if(ori[k].tipo==="logo"){ x.fillStyle="#9A9FA8"; x.fillRect(...pos[k]); } x.drawImage(i,...pos[k]); }); E.cores.forEach((c,k)=>{ x.fillStyle=c; const l=cv.width/E.cores.length; x.fillRect(k*l,cv.height-faixa,l,faixa); });
+  return new Promise(r=>cv.toBlob(r,"image/jpeg",.88));
+}
+$("#mandaImg").addEventListener("click", async ()=>{
+  const msg=`Olá! Enviei o briefing da marca ${T("marca")}. Aqui estão minhas referências.`;
+  if(compartilha){ try{ await navigator.share({files:FILES,text:msg}); $("#faltaTxt").textContent="Tudo certo se as imagens já aparecem na conversa. Se não, toque de novo."; }catch(e){ if(e.name!=="AbortError"){ compartilha=false; $("#faltaTxt").textContent="Seu aparelho não abriu o compartilhamento. Toque de novo para baixar o painel e abrir a conversa."; } } return; }
+  const j=window.open("","_blank"), b=await painel(), a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=`moodboard_${slug(T("marca"))}.jpg`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  j ? j.location.href=zap(msg) : location.href=zap(msg);
+});
+$("#zapErro").addEventListener("click",()=>{ window.open(zap(`*Briefing de marca: ${T("marca")}*\n\n${texto()}`),"_blank"); if(imgsEnvio().length) fim(), $(".fim h2").textContent="Falta concluir no WhatsApp.", $(".fim>p").textContent="Envie a mensagem que abrimos na conversa. Depois mande as imagens."; });
+
+(async () => {
+  let recado="";
+  try{ const r=await envio.retomar(); if(r?.concluido) recado="Este briefing já foi enviado. Obrigado!"; else if(r?.estado){ E=Object.assign({passo:0,t:{},l:{},est:{},esc:{},cores:[],imgs:[]}, JSON.parse(r.estado)); E.imgs.forEach(m=>m.enviado=r.recebidos.includes(m.id)); } }
+  catch(e){ recado="Não foi possível abrir suas respostas salvas. Confira a internet e abra o link de novo."; }
+  $$("[data-t]").forEach(el=>el.value=E.t[el.dataset.t]||"");
+  pinta(); ir(Math.min(E.passo||0,N),1); if(recado) toast(recado); await trazImgs(); if(E.passo===4) pintaBuscas(); if(E.passo===N) pintaRev();
+})();
+</script>
+</body>
+</html>

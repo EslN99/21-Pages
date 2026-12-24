@@ -6,6 +6,8 @@ Landing page e link da bio da 21pages. HTML, CSS e JavaScript puros, sem build.
 | --- | --- | --- |
 | Landing page | `index.html` | `/` |
 | Link da bio | `links.html` | `/links` |
+| Formulário do site | `briefing.html` | `/briefing` |
+| Formulário de identidade visual | `identidade.html` | `/identidade` |
 
 ## Trocar o WhatsApp
 
@@ -27,3 +29,19 @@ Cada push na `main` publica de novo.
 * `assets/style.css`: base para celular, depois tablet (700px) e computador (960px)
 * `assets/site.js`: escolha do serviço, animação, carrossel e botão fixo no celular, entrada dos blocos na rolagem
 * `assets/medir.js`: aviso de cookies, Google Tag Manager e eventos
+
+## Formulários
+
+Envie os dois links com o mesmo `?cliente=`, para tudo cair na mesma pasta:
+
+* `/briefing?cliente=nome_do_cliente`
+* `/identidade?cliente=nome_do_cliente`
+
+`assets/envio.js` salva no aparelho e envia cada etapa ao Google Drive. As respostas vão para a planilha `Respostas dos formulários`, uma aba por formulário. Os arquivos vão para `Clientes`, na pasta de cada cliente.
+
+Para ligar o Drive:
+
+1. Em script.google.com, com a conta da 21pages, crie um projeto e cole `apps-script/Codigo.gs`.
+2. Escolha a função `configurar`, clique em **Executar** e autorize.
+3. Em **Implantar**, **Nova implantação**, tipo **App da Web**: executar como **Eu**, acesso para **Qualquer pessoa**.
+4. Copie o endereço que termina em `/exec` para `ENDPOINT`, em `assets/envio.js`.
