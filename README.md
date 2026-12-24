@@ -37,7 +37,7 @@ Envie os dois links com o mesmo `?cliente=`, para tudo cair na mesma pasta:
 * `/briefing?cliente=nome_do_cliente`
 * `/identidade?cliente=nome_do_cliente`
 
-`assets/envio.js` salva no aparelho e envia cada etapa ao Google Drive. As respostas vão para a planilha `Respostas dos formulários`, uma aba por formulário. Os arquivos vão para `Clientes`, na pasta de cada cliente.
+`assets/envio.js` salva no aparelho e envia cada etapa ao Google Drive. As respostas vão para a planilha `Respostas dos formulários`, uma aba por formulário. Tudo fica em `04 Clientes`, no Drive da 21pages, com uma pasta por cliente.
 
 Para ligar o Drive:
 

@@ -115,7 +115,7 @@ function pastaDoEnvio(d, nome) {
     if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) cliente = f; } catch (err) { console.error(err); } }
   }
   if (!cliente) {
-    cliente = sub(DriveApp.getFolderById(RAIZ_ID), 'Clientes').createFolder(nome);
+    cliente = clientes().createFolder(nome);
     if (chave) props.setProperty('c_' + chave, cliente.getId());
   }
   const base = FORMS[d.form].aba;
@@ -177,6 +177,9 @@ function tirar(pasta, nome) {
   const f = pasta.getFilesByName(nome);
   while (f.hasNext()) f.next().setTrashed(true);
 }
+function clientes() {
+  return sub(DriveApp.getFolderById(RAIZ_ID), '04 Clientes');
+}
 function sub(pasta, nome) {
   const it = pasta.getFoldersByName(nome);
   return it.hasNext() ? it.next() : pasta.createFolder(nome);
@@ -206,7 +209,7 @@ function planilha() {
   const id = props.getProperty('planilha');
   if (id) return SpreadsheetApp.openById(id);
   const p = SpreadsheetApp.create('Respostas dos formulários');
-  DriveApp.getFileById(p.getId()).moveTo(DriveApp.getFolderById(RAIZ_ID));
+  DriveApp.getFileById(p.getId()).moveTo(clientes());
   p.setSpreadsheetTimeZone(FUSO);
   Object.keys(FORMS).forEach(function (k, n) {
     const a = n ? p.insertSheet(FORMS[k].aba) : p.getSheets()[0].setName(FORMS[k].aba);
@@ -264,11 +267,11 @@ function linha(d, s, nome, pastaUrl) {
   aba.getRange(n, 1, 1, cab.length).setNumberFormat('@').setValues([cab.map(function (k) { return celula(valores[k]); })]).setVerticalAlignment('top');
 }
 
-/** Rode uma vez no editor: autoriza o acesso, cria a pasta Clientes e a planilha */
+/** Rode uma vez no editor: autoriza o acesso, cria a pasta 04 Clientes e a planilha */
 function configurar() {
   MailApp.getRemainingDailyQuota();
   const doc = DocumentApp.create('teste');
   DriveApp.getFileById(doc.getId()).setTrashed(true);
-  sub(DriveApp.getFolderById(RAIZ_ID), 'Clientes');
+  clientes();
   console.log('Planilha pronta: ' + planilha().getUrl());
 }
