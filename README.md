@@ -26,3 +26,4 @@ Cada push na `main` publica de novo.
 * `assets/fonts`: Schibsted Grotesk, Inter e Instrument Serif, com licença SIL Open Font License
 * `assets/style.css`: base para celular, depois tablet (700px) e computador (960px)
 * `assets/site.js`: escolha do serviço, animação, carrossel e botão fixo no celular, entrada dos blocos na rolagem
+* `assets/medir.js`: aviso de cookies, Google Tag Manager e eventos

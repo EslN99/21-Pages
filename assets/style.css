@@ -209,3 +209,13 @@ details{interpolate-size:allow-keywords}
 details::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}
 details[open]::details-content{height:auto}
 }
+
+/* Aviso de cookies */
+.aviso{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;padding:16px;border-radius:16px;background:#16171C;border:1px solid #2A2C34;color:#F2F2EF;font-size:15px;line-height:1.4;box-shadow:0 12px 40px rgb(0 0 0 / .45)}
+.aviso p{margin:0 0 12px}
+.aviso div{display:flex;gap:8px}
+.aviso button,.cookies{font:inherit;cursor:pointer}
+.aviso button{flex:1;min-height:44px;border-radius:12px;border:1px solid #2A2C34;background:transparent;color:inherit;font-weight:600}
+.aviso button[data-v=sim]{background:#2457FF;border-color:#2457FF;color:#FFFFFF}
+.cookies{padding:0;border:0;background:none;color:inherit;text-decoration:underline}
+.cookies[hidden]{display:none}
