@@ -1,7 +1,7 @@
 /* Salvamento automático dos formulários: aparelho, fila de envio e Google Drive */
 window.Envio = (() => {
   /* Endereço do App da Web (apps-script/Codigo.gs), termina em /exec. Vazio desliga o envio ao Drive. */
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxA0bvvd_yVsV2tQNqCWPPwpdAbCCwos7uZ9JtC7ifBOk-2egO3DdIyrUi1PE4JGQlRLA/exec';
 
   const url = new URL(location.href);
   const cliente = (url.searchParams.get('cliente') || '').trim();
